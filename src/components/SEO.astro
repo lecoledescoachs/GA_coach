@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: Record<string, any> | Record<string, any>[];
+}
+const { title, description, path = '/', jsonLd } = Astro.props;
+const siteUrl = 'https://gacoachs.fr';
+const canonical = new URL(path, siteUrl).toString();
+const fullTitle = title.includes('GA Coachs') ? title : `${title} | GA Coachs`;
+const ldList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content="GA Coachs" />
+<meta property="og:locale" content="fr_FR" />
+<meta property="og:image" content={`${siteUrl}/images/og-image.jpg`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="GA Coachs — Réseau de coachs sportifs partenaire Basic-Fit à Orléans" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={`${siteUrl}/images/og-image.jpg`} />
+{ldList.map((entry) => (
+  <script type="application/ld+json" set:html={JSON.stringify(entry)} />
+))}

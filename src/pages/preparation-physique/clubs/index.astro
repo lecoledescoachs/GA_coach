@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import LogoMarquee from '../../../components/LogoMarquee.astro';
+import ClubLeadForm from '../../../components/ClubLeadForm.astro';
+import CTAFinal from '../../../components/CTAFinal.astro';
+import RelatedLinks from '../../../components/RelatedLinks.astro';
+import clubsClients from '../../../data/clubs-clients.json';
+import coaches from '../../../data/coaches.json';
+import salles from '../../../data/salles.json';
+
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+const coachsPrepaPhysique = coaches.filter((c) => c.specialites.includes('Remise en Forme') || c.tags.includes('Remise en forme'));
+
+const sports = [
+  'Football', 'Rugby', 'Basket', 'Handball', 'Athlétisme', 'Golf', 'Baseball', 'Judo', 'MMA', 'Lutte',
+  'Boxe', 'Hockey sur glace', 'Aviron', 'Tennis', 'Badminton', 'Volley', 'BMX', 'Kayak', 'Course à pied',
+  'Escrime', 'Équitation', 'Danse', 'Escalade', 'Foot américain', 'Grappling', 'Natation', 'Padel',
+  'Patinage', 'Pilates', 'Pole dance', 'Trail',
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Pôle Préparation Physique GA Coachs',
+    serviceType: 'Préparation physique pour clubs sportifs',
+    provider: { '@type': 'Organization', name: 'GA Coachs' },
+    areaServed: 'Orléans',
+    description: "Un pôle dédié à la préparation physique des clubs sportifs, tous sports confondus, à Orléans et sa métropole.",
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://gacoachs.fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Préparation physique', item: 'https://gacoachs.fr/preparation-physique/' },
+      { '@type': 'ListItem', position: 3, name: 'Clubs sportifs', item: 'https://gacoachs.fr/preparation-physique/clubs/' },
+    ],
+  },
+];
+---
+<BaseLayout
+  title="Préparation physique pour clubs sportifs — GA Coachs"
+  description="Un pôle GA Coachs dédié à la préparation physique des clubs sportifs, tous sports confondus, à Orléans et sa métropole. Un vrai suivi, en complément de l'entraînement technique."
+  path="/preparation-physique/clubs/"
+  jsonLd={jsonLd}
+  stickyCtaHref="#club-form"
+  stickyCtaLabel="Parler de mon club"
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: 'Préparation physique', href: '/preparation-physique/' },
+      { label: 'Clubs sportifs', href: '/preparation-physique/clubs/' },
+    ]} />
+  </div>
+
+  <!-- Hero -->
+  <section class="club-hero">
+    <div class="container club-hero__inner">
+      <span class="club-hero__label">PÔLE PRÉPARATION PHYSIQUE · CLUBS SPORTIFS</span>
+      <h1>Vos athlètes s'entraînent à leur sport. Qui s'occupe de leur préparation physique ?</h1>
+      <p class="club-hero__sub">
+        Dans la plupart des clubs, la technique et la tactique sont couvertes par l'entraîneur.
+        La préparation physique, elle, reste souvent le grand absent : pas de programme structuré,
+        pas de suivi individuel, pas d'adaptation aux exigences réelles du sport pratiqué.
+      </p>
+      <div class="club-hero__ctas">
+        <a href="#club-form" class="btn btn--primary">Parler de mon club à GA Coachs</a>
+        <a href="#sports" class="btn btn--ghost">Voir les sports concernés</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Constat / réponse -->
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--2 club-points">
+        <div class="club-point card">
+          <span class="eyebrow">Le constat</span>
+          <h2>Un vrai manque, dans presque tous les clubs</h2>
+          <p>
+            Entre les entraînements techniques, les matchs et la vie du club, il reste rarement du temps
+            pour un vrai travail de préparation physique : force, mobilité, vitesse, prévention des
+            blessures. Les entraîneurs n'ont ni le temps ni toujours la formation spécifique pour le faire.
+          </p>
+        </div>
+        <div class="club-point card">
+          <span class="eyebrow">Notre réponse</span>
+          <h2>Un programme construit avec le club, pas imposé</h2>
+          <p>
+            GA Coachs propose un accompagnement de préparation physique pensé avec le club : adapté au
+            sport pratiqué, au niveau des athlètes, et coordonné avec le planning d'entraînement existant.
+            Un coach du réseau intervient en complément, jamais à la place de l'entraîneur.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sports -->
+  <section class="section section--tint" id="sports">
+    <div class="container">
+      <span class="eyebrow">Tous sports, tous niveaux</span>
+      <h2>Le programme s'adapte au sport, pas l'inverse.</h2>
+      <div class="sports-grid">
+        {sports.map((sport, i) => (
+          <span class="sport-badge" style={`--delay: ${(i % 12) * 0.04}s`}>{sport}</span>
+        ))}
+      </div>
+      <p class="sports-note">Votre discipline n'apparaît pas dans la liste ? Contactez-nous, la préparation physique se construit toujours sur mesure.</p>
+    </div>
+  </section>
+
+  <!-- Comment ça marche -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Mise en place</span>
+      <h2>Comment ça se passe concrètement</h2>
+      <div class="club-timeline">
+        <div class="club-timeline__step">
+          <span class="club-timeline__num">01</span>
+          <h3>Échange avec le club</h3>
+          <p>Nous découvrons votre sport, votre effectif, votre calendrier de compétition et vos contraintes de créneaux.</p>
+        </div>
+        <div class="club-timeline__step">
+          <span class="club-timeline__num">02</span>
+          <h3>Programme sur mesure</h3>
+          <p>Un coach du réseau construit un programme adapté aux exigences physiques réelles de votre discipline.</p>
+        </div>
+        <div class="club-timeline__step">
+          <span class="club-timeline__num">03</span>
+          <h3>Suivi dans la durée</h3>
+          <p>Le programme est ajusté au fil de la saison, en coordination avec l'entraîneur du club quand c'est possible.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi GA Coachs -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Pourquoi GA Coachs</span>
+      <h2>Un réseau de coachs, pas un intervenant isolé</h2>
+      <p class="lead">
+        Faire appel à un réseau plutôt qu'à un seul intervenant indépendant change beaucoup de choses :
+        continuité en cas d'absence, capacité à couvrir plusieurs créneaux ou plusieurs équipes, et des
+        coachs aux spécialités différentes selon les besoins de votre club.
+      </p>
+    </div>
+  </section>
+
+  <!-- Preuve sociale -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Ils nous font déjà confiance</span>
+      <h2>Un premier club nous a fait confiance.</h2>
+      <div class="club-proof">
+        <LogoMarquee items={clubsClients} emptyMessage="Les clubs partenaires seront affichés ici au fil des collaborations." />
+      </div>
+    </div>
+  </section>
+
+  <!-- Coachs -->
+  {coachsPrepaPhysique.length > 0 && (
+    <section class="section section--tint">
+      <div class="container">
+        <span class="eyebrow">L'équipe</span>
+        <h2>Des coachs déjà mobilisables pour ce pôle</h2>
+        <div class="grid grid--4" style="margin-top:24px;">
+          {coachsPrepaPhysique.map((c) => (
+            <a href={`/coachs/${c.slug}/`} class="club-coach card">
+              <img src={c.photo} alt={`${c.prenom} ${c.nom}`} loading="lazy" />
+              <div class="club-coach__body">
+                <h3>{c.prenom} {c.nom}</h3>
+                <p>{salleParSlug[c.salleSlug]?.nom}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  <section class="section faq">
+    <div class="container faq__inner">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>La préparation physique remplace-t-elle l'entraîneur du club ?</summary>
+        <p>Non. L'accompagnement de GA Coachs intervient en complément de l'entraîneur, qui reste le référent technique et tactique du club.</p>
+      </details>
+      <details>
+        <summary>Faut-il un minimum d'athlètes pour démarrer ?</summary>
+        <p>Non, le programme peut être individuel (un jeune qui vise un niveau plus élevé) ou collectif (une équipe entière). Nous l'adaptons à votre situation.</p>
+      </details>
+      <details>
+        <summary>Combien ça coûte ?</summary>
+        <p>Chaque club est différent : effectif, fréquence souhaitée, niveau de pratique. Nous établissons une proposition après un premier échange, sans engagement.</p>
+      </details>
+      <details>
+        <summary>Est-ce adapté aux jeunes sportifs ?</summary>
+        <p>Oui, à condition d'adapter le programme à leur croissance. C'est une attention particulière que nous appliquons systématiquement pour les publics adolescents.</p>
+      </details>
+      <details>
+        <summary>Où se déroulent les séances ?</summary>
+        <p>Selon les cas, dans une salle du réseau GA Coachs ou directement sur les installations du club, à en discuter ensemble.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Formulaire -->
+  <section class="section section--tint" id="club-form">
+    <div class="container">
+      <span class="eyebrow">Parler de mon club</span>
+      <h2>Racontez-nous votre club</h2>
+      <p class="lead">Réponse sous 48h ouvrées, sans engagement.</p>
+      <div class="club-form-wrap">
+        <ClubLeadForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={[
+        { label: 'Préparation physique', href: '/preparation-physique/', meta: "Vue d'ensemble" },
+        { label: 'Préparation concours', href: '/preparation-concours/', meta: "CQP IF, forces de l'ordre..." },
+        { label: 'Entreprises', href: '/entreprises/', meta: 'BOOST ENTREPRISE™' },
+      ]} />
+    </div>
+  </section>
+
+  <CTAFinal titre="Prêt à structurer la préparation physique de votre club ?" bouton="Parler de mon club" />
+</BaseLayout>
+
+<style>
+  .club-hero {
+    padding: 56px 0 44px;
+    background: linear-gradient(135deg, var(--ice), var(--white));
+    position: relative;
+    overflow: hidden;
+  }
+  .club-hero__inner { max-width: 68ch; position: relative; z-index: 1; }
+  .club-hero__label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-dim);
+    background: var(--white);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .club-hero h1 { margin-top: 16px; font-size: clamp(28px, 5vw, 44px); }
+  .club-hero__sub { margin-top: 16px; color: var(--text-muted); font-size: 17px; max-width: 58ch; }
+  .club-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .club-points { margin-top: 0; }
+  .club-point { padding: 28px; }
+  .club-point h2 { margin-top: 10px; font-size: 20px; }
+  .club-point p { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
+
+  .sports-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .sport-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    overflow: hidden;
+    isolation: isolate;
+    animation: club-badge-in 0.5s var(--ease) backwards;
+    animation-delay: var(--delay, 0s);
+    transition: transform .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .sport-badge::before {
+    content: '';
+    position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    opacity: 0;
+    transition: opacity .3s var(--ease);
+  }
+  .sport-badge:hover { color: var(--white); border-color: transparent; transform: translateY(-4px) scale(1.04); box-shadow: 0 16px 28px -14px rgba(47,111,237,.55); }
+  .sport-badge:hover::before { opacity: 1; }
+  @keyframes club-badge-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .sport-badge { animation: none; } }
+  .sports-note { margin-top: 20px; font-size: 13px; font-style: italic; color: var(--text-muted); }
+
+  .club-timeline { display: grid; gap: 24px; grid-template-columns: 1fr; margin-top: 32px; }
+  .club-timeline__step { border-left: 2px solid var(--sky); padding-left: 20px; }
+  .club-timeline__num { font-family: var(--font-display); font-weight: 700; color: var(--blue); font-size: 14px; }
+  .club-timeline__step h3 { margin-top: 6px; font-size: 18px; }
+  .club-timeline__step p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 62ch; }
+
+  .club-proof { margin-top: 28px; }
+
+  .club-coach { display: block; padding: 16px; text-align: center; }
+  .club-coach img { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-sm); background: var(--ice); }
+  .club-coach__body { margin-top: 12px; }
+  .club-coach__body h3 { font-size: 15px; }
+  .club-coach__body p { margin-top: 2px; font-size: 12px; color: var(--text-muted); }
+
+  .faq__inner { display: flex; flex-direction: column; gap: 14px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+
+  .club-form-wrap { margin-top: 28px; }
+
+  @media (min-width: 900px) {
+    .club-timeline { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

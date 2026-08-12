@@ -1,0 +1,10 @@
+[
+  { "label": "Sédentarité", "texte": "Des journées passées majoritairement assis, sans rupture active." },
+  { "label": "Douleurs / TMS", "texte": "Première cause de maladie professionnelle reconnue en France." },
+  { "label": "Fatigue", "texte": "Une énergie qui baisse au fil de la journée et de la semaine." },
+  { "label": "Stress", "texte": "Un quotidien professionnel sans réel temps de coupure." },
+  { "label": "Absentéisme", "texte": "Un sujet suivi de près par toutes les directions RH." },
+  { "label": "Désengagement", "texte": "Des collaborateurs moins impliqués dans la vie collective." },
+  { "label": "Turn-over", "texte": "Un enjeu de fidélisation, notamment chez les jeunes actifs." },
+  { "label": "Attractivité employeur", "texte": "Un critère de plus en plus regardé par les candidats." }
+]

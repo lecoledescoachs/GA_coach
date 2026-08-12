@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntrepriseLeadForm from '../../../components/EntrepriseLeadForm.astro';
+import CTAFinal from '../../../components/CTAFinal.astro';
+import formats from '../../../data/entreprises-formats.json';
+
+export function getStaticPaths() {
+  // Pages SEO ciblées explicitement dans le brief
+  const ciblees = ['coaching-sportif', 'marche-club', 'team-building', 'mal-de-dos', 'reveil-musculaire', 'pause-active'];
+  return formats
+    .filter((f) => ciblees.includes(f.slug))
+    .map((f) => ({ params: { format: f.slug }, props: { format: f } }));
+}
+
+const { format } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: `${format.nom} en entreprise`,
+  provider: { '@type': 'Organization', name: 'GA Coachs' },
+  areaServed: 'Orléans',
+  description: format.positionnement,
+};
+---
+<BaseLayout
+  title={`${format.nom} en entreprise à Orléans — GA Coachs`}
+  description={`${format.positionnement} Un format GA Boost Entreprise proposé par GA Coachs à Orléans et sa métropole.`}
+  path={`/entreprises/${format.slug}/`}
+  jsonLd={jsonLd}
+  stickyCtaHref="#lead-form"
+  stickyCtaLabel="Créer mon programme entreprise"
+>
+  <section class="section format-hero">
+    <div class="container">
+      <span class="eyebrow">GA Boost Entreprise</span>
+      <h1>{format.nom}</h1>
+      <p class="format-hero__duree">{format.duree}</p>
+      <p class="lead">{format.positionnement}</p>
+      {format.slug === 'mal-de-dos' && (
+        <p class="disclaimer">Ce programme ne remplace pas un avis médical et ne constitue pas une promesse de guérison.</p>
+      )}
+      <a href="#lead-form" class="btn btn--primary">Créer mon programme entreprise</a>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Ce que comprend ce format</h2>
+      <div class="tags-row">
+        {format.details.map((d: string) => <span class="tag">{d}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="lead-form">
+    <div class="container">
+      <span class="eyebrow">Étape suivante</span>
+      <h2>Parlons de votre équipe.</h2>
+      <p class="lead">Réponse sous 48h ouvrées.</p>
+      <div class="lead-form-wrap">
+        <EntrepriseLeadForm />
+      </div>
+    </div>
+  </section>
+
+  <CTAFinal titre={`Prêt à lancer ${format.nom} ?`} bouton="Créer mon programme entreprise" />
+</BaseLayout>
+
+<style>
+  .format-hero__duree {
+    display: inline-flex;
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue-dim);
+    background: var(--ice);
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .lead { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
+  .disclaimer { margin-top: 10px; font-size: 13px; color: var(--text-muted); font-style: italic; }
+  .format-hero .btn { margin-top: 24px; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .lead-form-wrap { margin-top: 28px; }
+</style>

@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReseauMap from '../components/ReseauMap.astro';
+import CoachCard from '../components/CoachCard.astro';
+import SalleCard from '../components/SalleCard.astro';
+import ExpertiseCard from '../components/ExpertiseCard.astro';
+import CTAFinal from '../components/CTAFinal.astro';
+import LogoStrip from '../components/LogoStrip.astro';
+import CoachMatchQuiz from '../components/CoachMatchQuiz.astro';
+import StatsCounters from '../components/StatsCounters.astro';
+import coaches from '../data/coaches.json';
+import salles from '../data/salles.json';
+import expertises from '../data/expertises.json';
+import villes from '../data/villes.json';
+import partenaires from '../data/partenaires.json';
+
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'GA Coachs',
+  url: 'https://gacoachs.fr',
+  description: "Réseau de coachs sportifs, partenaire officiel de Basic-Fit depuis 2018, à Orléans et sa métropole.",
+  areaServed: villes.map((v) => v.nom),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Expertises GA Coachs',
+    itemListElement: expertises.map((e) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: e.nom, description: e.resume },
+    })),
+  },
+};
+---
+<BaseLayout
+  title="GA Coachs — Réseau de coachs sportifs partenaire Basic-Fit à Orléans"
+  description="GA Coachs est un réseau de coachs sportifs partenaire officiel de Basic-Fit depuis 2018. Trouvez le coach adapté à votre objectif, dans votre salle, près de chez vous à Orléans."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <span class="eyebrow">Partenaire officiel Basic-Fit depuis 2018</span>
+        <h1>Trouvez votre coach sportif à Orléans.</h1>
+        <p class="hero__sub">
+          GA Coachs est un réseau de coachs sportifs partenaire de Basic-Fit depuis 2018.
+          Trouvez le coach adapté à votre objectif, dans votre salle ou près de chez vous.
+        </p>
+        <div class="hero__ctas">
+          <a href="/trouver-un-coach/" class="btn btn--primary">Trouver mon coach</a>
+          <a href="/salles/" class="btn btn--ghost">Voir les salles</a>
+        </div>
+        <ul class="hero__proof">
+          <li>Partenaire Basic-Fit depuis 2018</li>
+          <li>Plusieurs coachs dans le réseau</li>
+          <li>Plusieurs salles couvertes</li>
+          <li>Plusieurs domaines d'expertise</li>
+        </ul>
+      </div>
+      <div class="hero__visual">
+        <ReseauMap />
+      </div>
+    </div>
+  </section>
+
+  <!-- Partenaires -->
+  <section class="partenaires">
+    <div class="container">
+      <LogoStrip title="L'écosystème GA" items={partenaires} />
+    </div>
+  </section>
+
+  <!-- Chiffres du réseau -->
+  <section class="section stats-section">
+    <div class="container">
+      <StatsCounters stats={[
+        { value: villes.length, label: 'villes couvertes' },
+        { value: salles.length, label: 'salles partenaires' },
+        { value: coaches.length, label: 'coachs du réseau' },
+      ]} />
+    </div>
+  </section>
+
+  <!-- Trouver son coach -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Comment ça marche</span>
+      <h2>Trouvez votre coach en trois étapes.</h2>
+      <div class="finder grid grid--3">
+        <a href="/salles/" class="finder__item card">
+          <span class="finder__num">01</span>
+          <h3>Ma salle</h3>
+          <p>Choisissez votre salle Basic-Fit pour voir les coachs disponibles sur place.</p>
+        </a>
+        <a href="/coaching-sportif/" class="finder__item card">
+          <span class="finder__num">02</span>
+          <h3>Mon objectif</h3>
+          <p>Perte de poids, prise de muscle, remise en forme, préparation concours…</p>
+        </a>
+        <a href="/trouver-un-coach/" class="finder__item card">
+          <span class="finder__num">03</span>
+          <h3>Mon coach</h3>
+          <p>Découvrez le profil du coach qui correspond à votre besoin et prenez contact.</p>
+        </a>
+      </div>
+
+      <div class="coach-match-wrap">
+        <CoachMatchQuiz />
+      </div>
+    </div>
+  </section>
+
+  <!-- Salles -->
+  <section class="section section--tint">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Le réseau</span>
+          <h2>Nos salles partenaires.</h2>
+        </div>
+        <a href="/salles/" class="btn btn--ghost">Toutes les salles</a>
+      </div>
+      <div class="grid grid--3">
+        {salles.map((s) => (
+          <SalleCard slug={s.slug} nom={s.nom} ville={s.ville} nbCoachs={s.coachs.length || 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Coachs -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">L'équipe</span>
+          <h2>Nos coachs.</h2>
+        </div>
+        <a href="/trouver-un-coach/" class="btn btn--ghost">Tous les coachs</a>
+      </div>
+      <div class="grid grid--4">
+        {coaches.map((c) => (
+          <CoachCard
+            slug={c.slug}
+            prenom={c.prenom}
+            nom={c.nom}
+            salleNom={salleParSlug[c.salleSlug]?.nom ?? ''}
+            tags={c.tags}
+            photo={c.photo}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertises -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Nos domaines</span>
+      <h2>Nos expertises.</h2>
+      <div class="grid grid--3" style="margin-top: 32px;">
+        {expertises.map((e) => (
+          <ExpertiseCard slug={e.slug} nom={e.nom} resume={e.resume} />
+        ))}
+        <ExpertiseCard
+          slug="entreprises"
+          nom="Entreprises"
+          resume="Du sport en entreprise pensé pour la QVCT, la prévention des TMS et le team building : nous faisons bouger vos équipes sans compliquer votre organisation."
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Pourquoi GA Coachs -->
+  <section class="section">
+    <div class="container why">
+      <span class="eyebrow">Pourquoi GA Coachs</span>
+      <h2>Un réseau structuré, pas un coach isolé.</h2>
+      <div class="grid grid--4 why__grid">
+        <div class="why__item">
+          <h3>Réseau de spécialistes</h3>
+          <p>Chaque coach a ses domaines d'expertise pour répondre précisément à votre besoin.</p>
+        </div>
+        <div class="why__item">
+          <h3>Accompagnement personnalisé</h3>
+          <p>Un suivi adapté à votre objectif, votre rythme et votre niveau.</p>
+        </div>
+        <div class="why__item">
+          <h3>Présence terrain</h3>
+          <p>Des coachs présents directement dans les salles Basic-Fit du réseau.</p>
+        </div>
+        <div class="why__item">
+          <h3>Partenaire Basic-Fit depuis 2018</h3>
+          <p>Une collaboration officielle et durable avec Basic-Fit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partenariat Basic-Fit -->
+  <section class="section section--tint partenariat">
+    <div class="container partenariat__inner">
+      <div>
+        <span class="eyebrow">Depuis 2018</span>
+        <h2>Partenaire officiel de Basic-Fit.</h2>
+        <p>
+          GA Coachs est le réseau de coachs sportifs partenaire officiel de Basic-Fit depuis 2018.
+          Cette collaboration permet à nos coachs d'intervenir directement dans les salles du réseau,
+          au plus près de vos entraînements.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Témoignages -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Ils nous font confiance</span>
+      <h2>Témoignages.</h2>
+      <div class="testimonial-placeholder">
+        <p>Les témoignages clients arrivent bientôt. On préfère prendre le temps de les récolter plutôt que de les inventer — spoiler : ce n'est pas notre genre.</p>
+        <span class="tag">Contenu à venir</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Notre histoire -->
+  <section class="section story">
+    <div class="container story__inner">
+      <div>
+        <span class="eyebrow">Depuis 2018</span>
+        <h2>Notre histoire.</h2>
+        <p>
+          GA Coachs est né d'un partenariat officiel avec Basic-Fit en 2018, avec une conviction simple :
+          chacun mérite un accompagnement sportif adapté à son objectif, là où il s'entraîne déjà.
+          Depuis, le réseau s'est développé autour de coachs spécialisés, présents dans plusieurs salles.
+        </p>
+        <a href="/a-propos/" class="btn btn--ghost">Découvrir GA Coachs</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entreprises -->
+  <section class="section section--tint entreprises-promo">
+    <div class="container entreprises-promo__inner">
+      <div>
+        <span class="eyebrow">BOOST ENTREPRISE™</span>
+        <h2>Le coaching sportif pensé pour vos équipes.</h2>
+        <p>30 minutes pour améliorer la santé, l'énergie et la cohésion de vos collaborateurs, directement sur site.</p>
+        <a href="/entreprises/" class="btn btn--primary">Parler à GA Coachs</a>
+      </div>
+    </div>
+  </section>
+
+  <CTAFinal />
+</BaseLayout>
+
+<style>
+  .partenaires {
+    padding: 32px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stats-section {
+    padding: 40px 0;
+    background: var(--ice);
+  }
+  .hero {
+    padding: 48px 0 32px;
+    background: radial-gradient(circle at 80% 0%, var(--ice), var(--white) 60%);
+  }
+  .hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .hero__sub {
+    margin-top: 18px;
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 46ch;
+  }
+  .hero h1 {
+    margin-top: 12px;
+    font-size: clamp(34px, 6vw, 56px);
+  }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero__proof {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    padding: 0;
+    margin: 32px 0 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .hero__proof li { position: relative; padding-left: 16px; }
+  .hero__proof li::before {
+    content: '';
+    position: absolute; left: 0; top: 6px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--blue);
+  }
+  .hero__visual { padding: 12px 0; }
+
+  @media (min-width: 980px) {
+    .hero { padding: 72px 0 60px; }
+    .hero__inner { flex-direction: row; align-items: center; }
+    .hero__text { flex: 1; }
+    .hero__visual { flex: 1; }
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (min-width: 640px) {
+    .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+  }
+
+  .finder { margin-top: 32px; }
+  .coach-match-wrap { margin-top: 40px; }
+  .finder__item { display: block; padding: 26px; }
+  .finder__num { font-family: var(--font-display); font-weight: 700; color: var(--sky); font-size: 14px; }
+  .finder__item h3 { margin-top: 10px; font-size: 19px; }
+  .finder__item p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .why__grid { margin-top: 32px; }
+  .why__item h3 { font-size: 17px; }
+  .why__item p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .testimonial-placeholder {
+    margin-top: 28px;
+    padding: 40px;
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    color: var(--text-muted);
+  }
+
+  .story__inner p { margin-top: 18px; color: var(--text-muted); max-width: 60ch; }
+  .story__inner > div { display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+
+  .partenariat__inner p { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+
+  .entreprises-promo__inner p { margin-top: 14px; color: var(--text-muted); max-width: 56ch; }
+  .entreprises-promo__inner .btn { margin-top: 22px; }
+</style>

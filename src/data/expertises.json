@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "coaching-sportif",
+    "nom": "Coaching sportif",
+    "resume": "Le cœur de l'activité GA Coachs : un accompagnement personnalisé pour perdre du poids, prendre du muscle, se remettre en forme ou reprendre le sport.",
+    "sousThemes": ["Perte de poids", "Prise de muscle", "Remise en forme", "Reprise du sport"],
+    "publics": ["Débutants", "Sportifs confirmés", "Reprise après pause"],
+    "benefices": ["Un accompagnement adapté à votre objectif", "Un suivi personnalisé en salle", "Une progression mesurée dans le temps"]
+  },
+  {
+    "slug": "preparation-physique",
+    "nom": "Préparation physique",
+    "resume": "Une préparation physique structurée pour sportifs, jeunes, parents, clubs et équipes.",
+    "sousThemes": ["Sportifs", "Jeunes", "Parents", "Clubs", "Équipes"],
+    "publics": ["Sportifs amateurs et confirmés", "Clubs et équipes"],
+    "benefices": ["Une préparation adaptée au sport pratiqué", "Un travail sur la performance et la prévention des blessures"]
+  },
+  {
+    "slug": "preparation-concours",
+    "nom": "Préparation concours",
+    "resume": "Une préparation physique ciblée pour les concours avec tests physiques : CQP IF, BPJEPS, Police, Gendarmerie, Armée, Pompiers.",
+    "sousThemes": ["CQP IF", "BPJEPS", "Police", "Gendarmerie", "Armée", "Pompiers"],
+    "publics": ["Candidats à un concours avec épreuves physiques"],
+    "benefices": ["Un entraînement calé sur les épreuves réelles du concours", "Un suivi de la progression jusqu'au jour J"]
+  },
+  {
+    "slug": "sport-sante",
+    "nom": "Sport Santé",
+    "resume": "Un accompagnement pour la reprise d'activité, la sédentarité, la prévention et l'amélioration de la condition physique.",
+    "sousThemes": ["Reprise d'activité", "Sédentarité", "Prévention", "Condition physique"],
+    "publics": ["Personnes sédentaires", "Reprise d'activité progressive"],
+    "benefices": ["Une reprise en douceur et sécurisée", "Une amélioration progressive de la condition physique"]
+  },
+  {
+    "slug": "mal-de-dos",
+    "nom": "Mal de dos",
+    "resume": "Un accompagnement centré sur la mobilité, le renforcement progressif, la prévention et le retour au mouvement, sans jamais promettre de guérison.",
+    "sousThemes": ["Mobilité", "Renforcement progressif", "Prévention", "Retour au mouvement"],
+    "publics": ["Personnes souffrant de douleurs dorsales", "Prévention des récidives"],
+    "benefices": ["Un renforcement progressif et encadré", "Un retour au mouvement à votre rythme"]
+  }
+]

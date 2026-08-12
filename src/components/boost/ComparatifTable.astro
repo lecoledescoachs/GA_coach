@@ -1,0 +1,47 @@
+---
+interface Row { seul: string; boost: string; }
+interface Props { rows: Row[]; }
+const { rows } = Astro.props;
+---
+<div class="comparatif">
+  <div class="comparatif__head">
+    <span>Coach seul</span>
+    <span class="comparatif__head--highlight">GA Coachs + BOOST ENTREPRISE™</span>
+  </div>
+  {rows.map((r) => (
+    <div class="comparatif__row">
+      <span class="comparatif__cell comparatif__cell--muted">{r.seul}</span>
+      <span class="comparatif__cell comparatif__cell--highlight">{r.boost}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .comparatif {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--white);
+  }
+  .comparatif__head, .comparatif__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .comparatif__head {
+    background: var(--navy);
+    padding: 14px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.6);
+  }
+  .comparatif__head--highlight { color: var(--sky); }
+  .comparatif__row { border-top: 1px solid var(--line); }
+  .comparatif__cell {
+    padding: 14px 18px;
+    font-size: 14px;
+  }
+  .comparatif__cell--muted { color: var(--text-muted); }
+  .comparatif__cell--highlight { color: var(--navy); font-weight: 600; background: var(--ice); }
+</style>

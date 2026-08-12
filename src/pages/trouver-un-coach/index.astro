@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CoachCard from '../../components/CoachCard.astro';
+import coaches from '../../data/coaches.json';
+import salles from '../../data/salles.json';
+
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+const objectifs = Array.from(new Set(coaches.flatMap((c) => c.tags)));
+---
+<BaseLayout
+  title="Trouver un coach sportif à Orléans — GA Coachs"
+  description="Filtrez les coachs sportifs du réseau GA Coachs par salle ou par objectif et trouvez celui qui vous correspond à Orléans."
+  path="/trouver-un-coach/"
+  stickyCtaHref={false}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Trouver un coach</span>
+      <h1>Le bon coach, pour le bon objectif.</h1>
+
+      <div class="filters" role="group" aria-label="Filtrer les coachs">
+        <div class="filters__group">
+          <label for="filter-salle">Salle</label>
+          <select id="filter-salle">
+            <option value="">Toutes les salles</option>
+            {salles.map((s) => <option value={s.slug}>{s.nom}</option>)}
+          </select>
+        </div>
+        <div class="filters__group">
+          <label for="filter-objectif">Objectif</label>
+          <select id="filter-objectif">
+            <option value="">Tous les objectifs</option>
+            {objectifs.map((o) => <option value={o}>{o}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid--4 coach-grid" id="coach-grid">
+        {coaches.map((c) => (
+          <div class="coach-grid__item" data-salle={c.salleSlug} data-tags={c.tags.join('|')}>
+            <CoachCard slug={c.slug} prenom={c.prenom} nom={c.nom} salleNom={salleParSlug[c.salleSlug]?.nom ?? ''} tags={c.tags} photo={c.photo} />
+          </div>
+        ))}
+      </div>
+      <p id="empty-state" class="empty-state" hidden>Aucun coach ne correspond à cette combinaison pour l'instant. Même les meilleurs algorithmes ont leurs limites — élargissez un peu vos critères et on trouvera votre coach.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .filters {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 28px;
+    padding: 20px;
+    background: var(--ice);
+    border-radius: var(--radius-md);
+  }
+  .filters__group { display: flex; flex-direction: column; gap: 6px; }
+  .filters__group label { font-size: 13px; font-weight: 600; color: var(--navy); }
+  .filters__group select {
+    min-height: 48px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line);
+    padding: 0 14px;
+    font-size: 15px;
+    background: var(--white);
+  }
+  .coach-grid { margin-top: 32px; }
+  .empty-state { margin-top: 32px; color: var(--text-muted); }
+
+  @media (min-width: 640px) {
+    .filters { flex-direction: row; }
+    .filters__group { flex: 1; }
+  }
+</style>
+
+<script>
+  const salleSelect = document.getElementById('filter-salle') as HTMLSelectElement;
+  const objectifSelect = document.getElementById('filter-objectif') as HTMLSelectElement;
+  const items = Array.from(document.querySelectorAll('.coach-grid__item')) as HTMLElement[];
+  const emptyState = document.getElementById('empty-state') as HTMLElement;
+
+  function applyFilters() {
+    const salle = salleSelect.value;
+    const objectif = objectifSelect.value;
+    let visibleCount = 0;
+
+    items.forEach((item) => {
+      const matchSalle = !salle || item.dataset.salle === salle;
+      const tags = (item.dataset.tags || '').split('|');
+      const matchObjectif = !objectif || tags.includes(objectif);
+      const visible = matchSalle && matchObjectif;
+      item.style.display = visible ? '' : 'none';
+      if (visible) visibleCount++;
+    });
+
+    emptyState.hidden = visibleCount !== 0;
+  }
+
+  salleSelect?.addEventListener('change', applyFilters);
+  objectifSelect?.addEventListener('change', applyFilters);
+</script>

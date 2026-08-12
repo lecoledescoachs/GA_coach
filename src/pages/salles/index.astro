@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SalleCard from '../../components/SalleCard.astro';
+import CarteReseau from '../../components/CarteReseau.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import salles from '../../data/salles.json';
+---
+<BaseLayout
+  title="Nos salles Basic-Fit partenaires — GA Coachs"
+  description="Découvrez toutes les salles Basic-Fit où le réseau GA Coachs est présent, à Orléans et sa métropole."
+  path="/salles/"
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Le réseau</span>
+      <h1>Nos salles.</h1>
+      <p class="lead">Retrouvez les salles Basic-Fit où intervient un coach du réseau GA Coachs.</p>
+      <div class="grid grid--3" style="margin-top:32px;">
+        {salles.map((s) => (
+          <SalleCard slug={s.slug} nom={s.nom} ville={s.ville} nbCoachs={s.coachs.length || 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">D'où viennent nos adhérents</span>
+      <h2>Nos clients viennent de...</h2>
+      <p class="lead">Chaque salle du réseau GA Coachs dessert un bassin de villes précis. Cliquez sur un point pour découvrir la salle ou la ville associée.</p>
+      <div style="margin-top:32px;">
+        <CarteReseau />
+      </div>
+    </div>
+  </section>
+
+  <CTAFinal />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
+</style>

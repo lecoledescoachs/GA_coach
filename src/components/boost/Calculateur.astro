@@ -1,0 +1,103 @@
+---
+---
+<div class="calculateur" data-track-event="boost_calculator_used">
+  <div class="calculateur__form">
+    <label>
+      Nombre de salariés participants
+      <input type="number" id="calc-salaries" min="1" value="10" />
+    </label>
+    <div class="calculateur__freq">
+      <span>Fréquence</span>
+      <div class="calculateur__freq-options">
+        <label><input type="radio" name="calc-freq" value="299" checked /> 1× / semaine (299 €/mois)</label>
+        <label><input type="radio" name="calc-freq" value="499" /> 2× / semaine (499 €/mois)</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="calculateur__result">
+    <span class="eyebrow">Investissement sport-santé par collaborateur</span>
+    <div class="calculateur__numbers">
+      <div>
+        <span class="calculateur__value" id="calc-mensuel">29,90 €</span>
+        <span class="calculateur__label">/ salarié / mois</span>
+      </div>
+      <div>
+        <span class="calculateur__value" id="calc-hebdo">6,90 €</span>
+        <span class="calculateur__label">/ salarié / semaine</span>
+      </div>
+    </div>
+    <p class="calculateur__note">Estimation à titre indicatif, hors ajustement selon site, horaires et besoins spécifiques.</p>
+  </div>
+</div>
+
+<style>
+  .calculateur {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+  .calculateur__form { display: flex; flex-direction: column; gap: 20px; }
+  .calculateur__form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; }
+  .calculateur__form input[type="number"] {
+    min-height: 48px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-size: 16px;
+  }
+  .calculateur__freq { display: flex; flex-direction: column; gap: 10px; font-size: 13px; font-weight: 600; }
+  .calculateur__freq-options { display: flex; flex-direction: column; gap: 8px; font-weight: 400; font-size: 14px; }
+  .calculateur__freq-options label { display: flex; align-items: center; gap: 8px; min-height: 40px; }
+
+  .calculateur__result {
+    background: var(--ice);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+  .calculateur__numbers { display: flex; gap: 28px; margin-top: 14px; flex-wrap: wrap; }
+  .calculateur__value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 30px;
+    color: var(--navy);
+    display: block;
+  }
+  .calculateur__label { font-size: 12px; color: var(--text-muted); }
+  .calculateur__note { margin-top: 16px; font-size: 12px; color: var(--text-muted); font-style: italic; }
+
+  @media (min-width: 700px) {
+    .calculateur { flex-direction: row; }
+    .calculateur__form { flex: 1; }
+    .calculateur__result { flex: 1; }
+  }
+</style>
+
+<script>
+  const salariesInput = document.getElementById('calc-salaries') as HTMLInputElement;
+  const freqInputs = document.querySelectorAll('input[name="calc-freq"]') as NodeListOf<HTMLInputElement>;
+  const mensuelEl = document.getElementById('calc-mensuel') as HTMLElement;
+  const hebdoEl = document.getElementById('calc-hebdo') as HTMLElement;
+
+  function fmt(n: number) {
+    return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+  }
+
+  function calc() {
+    const salaries = Math.max(1, parseInt(salariesInput.value, 10) || 1);
+    const checked = document.querySelector('input[name="calc-freq"]:checked') as HTMLInputElement;
+    const prix = parseFloat(checked?.value || '299');
+    const mensuel = prix / salaries;
+    const hebdo = mensuel / 4.33;
+    mensuelEl.textContent = fmt(mensuel);
+    hebdoEl.textContent = fmt(hebdo);
+  }
+
+  salariesInput?.addEventListener('input', calc);
+  freqInputs.forEach((el) => el.addEventListener('change', calc));
+  calc();
+</script>

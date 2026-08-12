@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import CoachCard from '../../components/CoachCard.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import salles from '../../data/salles.json';
+import coaches from '../../data/coaches.json';
+import expertises from '../../data/expertises.json';
+import villes from '../../data/villes.json';
+
+export function getStaticPaths() {
+  return salles.map((s) => ({ params: { slug: s.slug }, props: { salle: s } }));
+}
+
+const { salle } = Astro.props;
+const coachsDeLaSalle = coaches.filter(
+  (c) => c.salleSlug === salle.slug || (c.autresSalles || []).includes(salle.slug)
+);
+const ville = villes.find((v) => v.salleSlugs.includes(salle.slug));
+const autresSallesVille = ville
+  ? salles.filter((s) => ville.salleSlugs.includes(s.slug) && s.slug !== salle.slug)
+  : [];
+
+const relatedLinks = [
+  ...(ville ? [{ label: `Coach sportif à ${ville.nom}`, href: `/coach-sportif-${ville.slug}/`, meta: 'Zone locale' }] : []),
+  ...coachsDeLaSalle.map((c) => ({ label: `${c.prenom} ${c.nom}`, href: `/coachs/${c.slug}/`, meta: 'Coach' })),
+  ...autresSallesVille.map((s) => ({ label: s.nom, href: `/salles/${s.slug}/`, meta: 'Autre salle du réseau' })),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: salle.nom,
+  address: { '@type': 'PostalAddress', addressLocality: salle.ville, postalCode: salle.codePostal, addressCountry: 'FR' },
+};
+---
+<BaseLayout
+  title={`Coach sportif à ${salle.nom} — GA Coachs`}
+  description={`Trouvez un coach sportif GA Coachs à ${salle.nom}, ${salle.ville}. ${salle.presentation}`}
+  path={`/salles/${salle.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: 'Nos salles', href: '/salles/' },
+      { label: salle.nom, href: `/salles/${salle.slug}/` },
+    ]} />
+  </div>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">{salle.ville}</span>
+      <h1>{salle.nom}</h1>
+      <p class="salle-presentation">{salle.presentation}</p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Coachs présents à {salle.nom}</h2>
+      {coachsDeLaSalle.length > 0 ? (
+        <div class="grid grid--4" style="margin-top:24px;">
+          {coachsDeLaSalle.map((c) => (
+            <CoachCard slug={c.slug} prenom={c.prenom} nom={c.nom} salleNom={salle.nom} tags={c.tags} photo={c.photo} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">La liste des coachs présents dans cette salle sera complétée prochainement.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Expertises disponibles</h2>
+      <div class="tags-row">
+        {expertises.map((e) => <a href={`/${e.slug}/`} class="tag">{e.nom}</a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container faq">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Puis-je avoir un coach à {salle.nom} ?</summary>
+        <p>Oui, GA Coachs est présent à {salle.nom} avec un ou plusieurs coachs du réseau, spécialisés selon votre objectif.</p>
+      </details>
+      <details>
+        <summary>Comment prendre contact avec un coach de cette salle ?</summary>
+        <p>Consultez le profil du coach qui vous correspond puis utilisez le bouton de contact sur sa fiche.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal titre={`Trouvez votre coach à ${salle.nom}`} />
+</BaseLayout>
+
+<style>
+  .salle-presentation { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
+  .empty { margin-top: 20px; color: var(--text-muted); }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .faq { display: flex; flex-direction: column; gap: 14px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+</style>

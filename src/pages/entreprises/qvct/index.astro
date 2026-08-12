@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EntrepriseLeadForm from '../../../components/EntrepriseLeadForm.astro';
+import CTAFinal from '../../../components/CTAFinal.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: 'QVCT et bien-être au travail',
+  provider: { '@type': 'Organization', name: 'GA Coachs' },
+  areaServed: 'Orléans',
+  description: "GA Coachs accompagne la démarche QVCT des entreprises d'Orléans avec des actions sportives concrètes et mesurables.",
+};
+---
+<BaseLayout
+  title="QVCT et bien-être au travail à Orléans — GA Coachs"
+  description="GA Coachs transforme votre démarche QVCT en actions sportives concrètes : sport en entreprise, prévention TMS, cohésion d'équipe, à Orléans et sa métropole."
+  path="/entreprises/qvct/"
+  jsonLd={jsonLd}
+  stickyCtaHref="#lead-form"
+  stickyCtaLabel="Créer mon programme entreprise"
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">QVCT</span>
+      <h1>Une démarche QVCT qui se voit vraiment.</h1>
+      <p class="lead">
+        Le sport en entreprise, enfin simple à mettre en place. GA Coachs transforme vos objectifs QVCT
+        en actions concrètes : formats courts, mesurables, adaptés à tous les niveaux.
+      </p>
+      <a href="#lead-form" class="btn btn--primary">Créer mon programme entreprise</a>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Ce que GA Coachs apporte à votre démarche QVCT</h2>
+      <ul class="benefits">
+        <li>Des actions sportives directement sur site, ponctuelles ou récurrentes</li>
+        <li>Un suivi de participation pour mesurer l'impact réel</li>
+        <li>Un diagnostic GA Entreprise Score pour cibler les bonnes priorités</li>
+        <li>Des coachs diplômés, partenaires officiels Basic-Fit depuis 2018</li>
+      </ul>
+      <a href="/entreprises/" class="btn btn--ghost" style="margin-top: 24px;">Découvrir tous les formats</a>
+    </div>
+  </section>
+
+  <section class="section" id="lead-form">
+    <div class="container">
+      <span class="eyebrow">Étape suivante</span>
+      <h2>Parlons de votre équipe.</h2>
+      <p class="lead">Réponse sous 48h ouvrées.</p>
+      <div class="lead-form-wrap">
+        <EntrepriseLeadForm />
+      </div>
+    </div>
+  </section>
+
+  <CTAFinal titre="Prêt à donner vie à votre démarche QVCT ?" bouton="Créer mon programme entreprise" />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  .section .btn--primary { margin-top: 24px; }
+  .benefits { margin-top: 20px; padding-left: 20px; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px; }
+  .lead-form-wrap { margin-top: 28px; }
+</style>

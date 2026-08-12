@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "perte-de-poids",
+    "nom": "Perte de poids",
+    "sousTheme": "Perte de poids",
+    "expertiseParente": "coaching-sportif",
+    "resume": "Un accompagnement personnalisé pour perdre du poids durablement, avec un coach du réseau GA Coachs à Orléans."
+  },
+  {
+    "slug": "remise-en-forme",
+    "nom": "Remise en forme",
+    "sousTheme": "Remise en forme",
+    "expertiseParente": "coaching-sportif",
+    "resume": "Retrouvez une bonne condition physique avec un programme progressif adapté à votre niveau, à Orléans."
+  }
+]

@@ -1,0 +1,39 @@
+---
+interface Props {
+  slug: string;
+  prenom: string;
+  nom: string;
+  salleNom: string;
+  tags: string[];
+  photo: string;
+}
+const { slug, prenom, nom, salleNom, tags, photo } = Astro.props;
+---
+<a href={`/coachs/${slug}/`} class="coach-card card">
+  <div class="coach-card__photo">
+    <img src={photo} alt={`${prenom} ${nom}, coach sportif GA Coachs`} loading="lazy" width="320" height="320" />
+  </div>
+  <div class="coach-card__body">
+    <h3>{prenom} {nom}</h3>
+    <p class="coach-card__salle">{salleNom}</p>
+    <div class="coach-card__tags">
+      {tags.slice(0, 3).map((t) => <span class="tag">{t}</span>)}
+    </div>
+    <span class="coach-card__cta">Voir le profil →</span>
+  </div>
+</a>
+
+<style>
+  .coach-card { overflow: hidden; }
+  .coach-card__photo {
+    aspect-ratio: 3 / 4;
+    background: var(--ice);
+    overflow: hidden;
+  }
+  .coach-card__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .coach-card__body { padding: 18px; }
+  .coach-card__body h3 { font-size: 18px; }
+  .coach-card__salle { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+  .coach-card__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .coach-card__cta { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; color: var(--blue); }
+</style>

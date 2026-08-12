@@ -1,0 +1,14 @@
+[
+  { "objection": "Nous n'avons pas de salle de sport.", "reponse": "Vous n'en avez pas besoin. Une salle de réunion dégagée, un espace extérieur ou un espace disponible dans vos locaux peut suffire selon le format choisi." },
+  { "objection": "Nous n'avons pas de douche.", "reponse": "La séance peut être conçue avec une intensité adaptée au contexte professionnel." },
+  { "objection": "Mes salariés ne sont pas sportifs.", "reponse": "C'est précisément pour eux que BOOST a été conçu. Les séances sont adaptables et accessibles aux différents niveaux." },
+  { "objection": "30 minutes, est-ce vraiment utile ?", "reponse": "Notre objectif n'est pas de remplacer l'ensemble de l'activité physique recommandée dans une semaine. BOOST permet de remettre régulièrement les salariés en mouvement et d'encourager une pratique plus active." },
+  { "objection": "Nous n'avons pas le temps.", "reponse": "C'est précisément la raison pour laquelle nous avons choisi 30 minutes plutôt qu'une heure." },
+  { "objection": "Nous avons des horaires différents.", "reponse": "Nous pouvons étudier plusieurs créneaux ou groupes." },
+  { "objection": "Nous avons plusieurs établissements.", "reponse": "GA Coachs peut organiser un déploiement multisite selon les zones couvertes." },
+  { "objection": "Que se passe-t-il si notre coach est absent ?", "reponse": "L'avantage d'un réseau est justement de ne pas faire dépendre tout le programme d'un seul intervenant. Lorsque les conditions le permettent, GA Coachs organise un remplacement." },
+  { "objection": "Nous ne savons pas si les salariés vont participer.", "reponse": "Nous pouvons commencer progressivement et mesurer la participation avant d'étendre le dispositif." },
+  { "objection": "Ça coûte cher.", "reponse": "299 €/mois représente environ 69 €/semaine. Pour 10 participants, cela représente environ 6,90 € par participant et par semaine (base 4,33 semaines/mois). Utilisez le calculateur ci-dessus pour votre propre effectif." },
+  { "objection": "Nous avons déjà un CSE / programme QVCT.", "reponse": "BOOST peut venir compléter les actions déjà existantes." },
+  { "objection": "Nous avons déjà un coach.", "reponse": "Très bien. GA Coachs peut devenir pertinent lorsque l'entreprise souhaite sécuriser la continuité, développer plusieurs sites, ajouter des services ou structurer davantage son programme." }
+]

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+---
+<BaseLayout
+  title="Rejoindre GA Coachs — Devenir coach partenaire"
+  description="Vous êtes coach sportif ? Découvrez comment rejoindre le réseau GA Coachs, partenaire officiel de Basic-Fit depuis 2018."
+  path="/rejoindre/"
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Rejoindre le réseau</span>
+      <h1>Devenez coach GA Coachs.</h1>
+      <p class="lead">
+        PLACEHOLDER : présentation des critères et avantages à rejoindre le réseau GA Coachs (diplômes requis, salles disponibles, accompagnement).
+      </p>
+      <a href="/contact/" class="btn btn--primary">Candidater</a>
+    </div>
+  </section>
+  <CTAFinal titre="Prêt à rejoindre le réseau ?" bouton="Candidater" />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  h1 + .lead + .btn, .lead + .btn { margin-top: 24px; }
+</style>

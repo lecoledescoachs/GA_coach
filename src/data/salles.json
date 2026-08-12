@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "basic-fit-olivet",
+    "nom": "Basic-Fit Olivet",
+    "ville": "Olivet",
+    "codePostal": "45160",
+    "adresse": "62 Rue de Guyenne, 45160 Olivet",
+    "coachs": ["nathan-sapin", "garry-babaud", "brice-chopin"],
+    "presentation": "PLACEHOLDER : présentation courte de la salle Basic-Fit Olivet et de son bassin de clientèle."
+  },
+  {
+    "slug": "basic-fit-orleans-sud",
+    "nom": "Basic-Fit Orléans Sud",
+    "ville": "Orléans",
+    "codePostal": "45100",
+    "adresse": "40 Rue Anthelme Brillat-Savarin, 45100 Orléans",
+    "coachs": ["fabien-rakotoarimanana"],
+    "presentation": "PLACEHOLDER : présentation courte de la salle Basic-Fit Orléans Sud et de son bassin de clientèle."
+  },
+  {
+    "slug": "basic-fit-orleans-liberation",
+    "nom": "Basic-Fit Orléans Libération",
+    "ville": "Orléans",
+    "codePostal": "45000",
+    "adresse": "23 Avenue de la Libération, 45000 Orléans",
+    "coachs": ["alexis-fernandez"],
+    "presentation": "PLACEHOLDER : présentation courte de la salle Basic-Fit Orléans Libération et de son bassin de clientèle."
+  },
+  {
+    "slug": "basic-fit-saran",
+    "nom": "Basic-Fit Saran",
+    "ville": "Saran",
+    "codePostal": "45770",
+    "adresse": "2601 Route Nationale 20, 45770 Saran",
+    "coachs": ["yanis-trepy-lujien"],
+    "presentation": "PLACEHOLDER : présentation courte de la salle Basic-Fit Saran."
+  },
+  {
+    "slug": "basic-fit-fleury-les-aubrais",
+    "nom": "Basic-Fit Fleury-les-Aubrais",
+    "ville": "Fleury-les-Aubrais",
+    "codePostal": "45400",
+    "adresse": "Rue Frédéric et Irène Joliot-Curie, 45400 Fleury-les-Aubrais",
+    "coachs": ["thomas-das-neves"],
+    "presentation": "PLACEHOLDER : présentation courte de la salle Basic-Fit Fleury-les-Aubrais."
+  }
+]

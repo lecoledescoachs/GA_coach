@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import CoachCard from '../components/CoachCard.astro';
+import SalleCard from '../components/SalleCard.astro';
+import CTAFinal from '../components/CTAFinal.astro';
+import MiniCarteVille from '../components/MiniCarteVille.astro';
+import villesData from '../data/villes.json';
+import salles from '../data/salles.json';
+import coaches from '../data/coaches.json';
+import expertises from '../data/expertises.json';
+import villesCoords from '../data/villes-coordonnees.json';
+import sallesCoords from '../data/salles-coordonnees.json';
+
+export function getStaticPaths() {
+  return villesData.map((v) => ({ params: { ville: v.slug }, props: { villeData: v } }));
+}
+
+const { villeData } = Astro.props;
+const sallesDeLaVille = salles.filter((s) => villeData.salleSlugs.includes(s.slug));
+const coachsDeLaVille = coaches.filter((c) => villeData.salleSlugs.includes(c.salleSlug));
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+
+// Distance réelle (formule de Haversine) entre la ville et sa salle la plus proche du réseau —
+// donnée calculée et unique par page, pour différencier chaque ville aux yeux des moteurs de recherche.
+function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number) {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLng = ((lng2 - lng1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c);
+}
+
+const villeCoord = (villesCoords as any)[villeData.slug];
+const distancesParSalle = sallesDeLaVille
+  .map((s) => {
+    const sc = (sallesCoords as any)[s.slug];
+    if (!villeCoord || !sc) return null;
+    return { salle: s, km: distanceKm(villeCoord.lat, villeCoord.lng, sc.lat, sc.lng) };
+  })
+  .filter(Boolean) as { salle: (typeof salles)[number]; km: number }[];
+
+const salleLaPlusProche = distancesParSalle.sort((a, b) => a.km - b.km)[0];
+
+// Expertises réellement présentes dans cette ville, dérivées des coachs qui y sont rattachés
+const expertisesDeLaVille = expertises.filter((e) =>
+  coachsDeLaVille.some((c) => c.specialites.some((s: string) => e.sousThemes.includes(s)) || c.tags.some((t: string) => e.sousThemes.includes(t)))
+);
+
+const relatedLinks = [
+  ...expertisesDeLaVille.map((e) => ({ label: `${e.nom} à ${villeData.nom}`, href: `/${e.slug}/`, meta: 'Expertise' })),
+  { label: 'Entreprises', href: '/entreprises/', meta: 'Coaching en entreprise' },
+  { label: 'Toutes les salles', href: '/salles/', meta: 'Le réseau' },
+];
+
+const metaDistance = salleLaPlusProche
+  ? ` À environ ${salleLaPlusProche.km} km de ${salleLaPlusProche.salle.nom}.`
+  : '';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: 'https://gacoachs.fr/' },
+      { '@type': 'ListItem', position: 2, name: `Coach sportif ${villeData.nom}`, item: `https://gacoachs.fr/coach-sportif-${villeData.slug}/` },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Place',
+    name: villeData.nom,
+    containedInPlace: { '@type': 'AdministrativeArea', name: villeData.departement || 'Loiret (45)' },
+  },
+];
+---
+<BaseLayout
+  title={`Coach sportif à ${villeData.nom} — GA Coachs`}
+  description={`Trouvez un coach sportif GA Coachs à ${villeData.nom}, partenaire officiel Basic-Fit depuis 2018.${metaDistance} Coaching, préparation physique, sport santé et préparation concours.`}
+  path={`/coach-sportif-${villeData.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: `Coach sportif ${villeData.nom}`, href: `/coach-sportif-${villeData.slug}/` },
+    ]} />
+  </div>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Coaching sportif local</span>
+      <h1>Coach sportif à {villeData.nom}.</h1>
+      <p class="lead">
+        GA Coachs, réseau de coachs sportifs partenaire de Basic-Fit depuis 2018, est présent à {villeData.nom} avec {sallesDeLaVille.length} salle{sallesDeLaVille.length > 1 ? 's' : ''} partenaire{sallesDeLaVille.length > 1 ? 's' : ''}.
+      </p>
+      {salleLaPlusProche && (
+        <p class="distance">
+          Depuis {villeData.nom}, la salle la plus proche du réseau est <strong>{salleLaPlusProche.salle.nom}</strong>,
+          à environ <strong>{salleLaPlusProche.km} km</strong>.
+          {villeData.departement && <> {villeData.nom} se trouve dans le {villeData.departement}, à la frontière du bassin orléanais.</>}
+        </p>
+      )}
+      {villeData.fait && (
+        <p class="fait-local">📍 Le saviez-vous ? {villeData.nom} est {villeData.fait}.</p>
+      )}
+      <a href="/trouver-un-coach/" class="btn btn--primary">Trouver mon coach à {villeData.nom}</a>
+      {salleLaPlusProche && villeCoord && (
+        <MiniCarteVille
+          villeSlug={villeData.slug}
+          villeNom={villeData.nom}
+          villeLat={villeCoord.lat}
+          villeLng={villeCoord.lng}
+          salleNom={salleLaPlusProche.salle.nom}
+          salleSlug={salleLaPlusProche.salle.slug}
+          salleLat={(sallesCoords as any)[salleLaPlusProche.salle.slug].lat}
+          salleLng={(sallesCoords as any)[salleLaPlusProche.salle.slug].lng}
+        />
+      )}
+    </div>
+  </section>
+
+  {villeData.sologne && (
+    <section class="section section--tint sologne-block">
+      <div class="container">
+        <span class="eyebrow">Coaching sportif en Sologne</span>
+        <h2>GA Coachs, aussi présent pour les habitants de Sologne.</h2>
+        <p>
+          Beaucoup de nos adhérents en Sologne font le choix de parcourir quelques kilomètres de plus pour
+          rejoindre une salle du réseau, notamment lorsqu'ils travaillent sur Orléans ou sa périphérie.
+          Depuis {villeData.nom}, un accompagnement avec un coach GA Coachs reste tout à fait accessible,
+          en particulier {salleLaPlusProche ? `via ${salleLaPlusProche.salle.nom}` : 'via nos salles partenaires'}.
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Salles à {villeData.nom}</h2>
+      <div class="grid grid--3" style="margin-top:24px;">
+        {sallesDeLaVille.map((s) => (
+          <SalleCard slug={s.slug} nom={s.nom} ville={s.ville} nbCoachs={s.coachs.length || 1} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Coachs à {villeData.nom}</h2>
+      {coachsDeLaVille.length > 0 ? (
+        <div class="grid grid--4" style="margin-top:24px;">
+          {coachsDeLaVille.map((c) => (
+            <CoachCard slug={c.slug} prenom={c.prenom} nom={c.nom} salleNom={salleParSlug[c.salleSlug]?.nom ?? ''} tags={c.tags} photo={c.photo} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">La liste des coachs à {villeData.nom} sera complétée prochainement.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--tint faq">
+    <div class="container faq__inner">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Quel coach sportif choisir à {villeData.nom} ?</summary>
+        <p>Le choix dépend de votre objectif : consultez les fiches coachs et filtrez par salle ou par spécialité sur la page « Trouver un coach ».</p>
+      </details>
+      <details>
+        <summary>Puis-je avoir un coach GA Coachs directement dans une salle Basic-Fit à {villeData.nom} ?</summary>
+        <p>Oui, les coachs du réseau interviennent directement dans les salles Basic-Fit partenaires les plus proches de {villeData.nom}.</p>
+      </details>
+      {salleLaPlusProche && (
+        <details>
+          <summary>Quelle distance entre {villeData.nom} et une salle GA Coachs ?</summary>
+          <p>La salle la plus proche, {salleLaPlusProche.salle.nom}, se trouve à environ {salleLaPlusProche.km} km de {villeData.nom}.</p>
+        </details>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal titre={`Trouvez votre coach à ${villeData.nom}`} />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
+  .distance { margin-top: 14px; color: var(--text-muted); max-width: 60ch; font-size: 14px; }
+  .fait-local {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--navy);
+    background: var(--ice);
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+  }
+  .expertise-hero .btn, .section .btn--primary { margin-top: 20px; }
+  .empty { margin-top: 20px; color: var(--text-muted); }
+  .sologne-block p { margin-top: 16px; color: var(--text-muted); max-width: 62ch; }
+  .faq__inner { display: flex; flex-direction: column; gap: 14px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+</style>

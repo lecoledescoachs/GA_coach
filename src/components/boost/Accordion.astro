@@ -1,0 +1,59 @@
+---
+interface Item { q: string; r: string; }
+interface Props {
+  items: Item[];
+  trackEvent?: string;
+}
+const { items, trackEvent = 'boost_faq_open' } = Astro.props;
+---
+<div class="accordion" data-track-event={trackEvent}>
+  {items.map((item, i) => (
+    <details class="accordion__item" data-index={i}>
+      <summary>{item.q}</summary>
+      <p>{item.r}</p>
+    </details>
+  ))}
+</div>
+
+<style>
+  .accordion { display: flex; flex-direction: column; gap: 10px; }
+  .accordion__item {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+  }
+  .accordion__item summary {
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .accordion__item summary::-webkit-details-marker { display: none; }
+  .accordion__item summary::after {
+    content: '+';
+    font-size: 20px;
+    color: var(--blue);
+    flex-shrink: 0;
+    transition: transform .2s var(--ease);
+  }
+  .accordion__item[open] summary::after { transform: rotate(45deg); }
+  .accordion__item p { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
+</style>
+
+<script>
+  document.querySelectorAll('.accordion').forEach((acc) => {
+    const eventName = acc.getAttribute('data-track-event');
+    acc.querySelectorAll('details').forEach((d) => {
+      d.addEventListener('toggle', () => {
+        if (d.open && eventName && typeof window.gtag === 'function') {
+          window.gtag('event', eventName, { question: d.querySelector('summary')?.textContent });
+        }
+      });
+    });
+  });
+</script>

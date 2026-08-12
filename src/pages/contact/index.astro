@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contact — GA Coachs"
+  description="Contactez le réseau GA Coachs, coachs sportifs partenaires de Basic-Fit à Orléans."
+  path="/contact/"
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1>Parlons de votre objectif.</h1>
+      <p class="lead">
+        Vous pouvez nous écrire directement à <a href="mailto:ga.coachs@gmail.com">ga.coachs@gmail.com</a>
+        ou utiliser le formulaire ci-dessous.
+      </p>
+
+      <form class="contact-form" aria-label="Formulaire de contact" name="contact" method="POST" data-netlify="true" action="/merci/">
+        <input type="hidden" name="form-name" value="contact" />
+        <label>
+          Nom complet
+          <input type="text" name="nom" required autocomplete="name" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required autocomplete="email" />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="5" required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary">Envoyer</button>
+        <p class="form-note">PLACEHOLDER : vérifier l'activation de Netlify Forms avant mise en production.</p>
+        <p class="form-joke">On ne promet pas de répondre pendant une série de squats, mais presque.</p>
+      </form>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  .lead a { color: var(--blue); text-decoration: underline; }
+  .contact-form {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 480px;
+  }
+  .contact-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .contact-form input, .contact-form textarea {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    min-height: 48px;
+  }
+  .contact-form textarea { min-height: 120px; resize: vertical; }
+  .form-note { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  .form-joke { font-size: 13px; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+</style>

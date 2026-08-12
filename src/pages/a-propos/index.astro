@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'À propos de GA Coachs',
+};
+---
+<BaseLayout
+  title="À propos — GA Coachs"
+  description="Découvrez l'histoire de GA Coachs, réseau de coachs sportifs partenaire officiel de Basic-Fit depuis 2018."
+  path="/a-propos/"
+  jsonLd={jsonLd}
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Depuis 2018</span>
+      <h1>L'histoire de GA Coachs.</h1>
+      <p class="lead">
+        PLACEHOLDER : histoire complète de GA Coachs (naissance du réseau, partenariat officiel Basic-Fit depuis 2018,
+        évolution, mission et vision) à remplacer par un texte réel fourni par GA Coachs.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container timeline">
+      <h2>Notre parcours</h2>
+      <ol class="timeline__list">
+        <li>
+          <span class="timeline__year">2018</span>
+          <p>Naissance du partenariat officiel entre GA Coachs et Basic-Fit.</p>
+        </li>
+        <li>
+          <span class="timeline__year">PLACEHOLDER</span>
+          <p>PLACEHOLDER : étape clé du développement du réseau.</p>
+        </li>
+        <li>
+          <span class="timeline__year">Aujourd'hui</span>
+          <p>GA Coachs regroupe plusieurs coachs répartis dans plusieurs salles partenaires à Orléans.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Le mot du fondateur</h2>
+      <p class="lead">
+        PLACEHOLDER : mot du fondateur expliquant pourquoi GA Coachs existe, sans rendre le site centré sur une seule personne.
+        GA Coachs reste la marque principale.
+      </p>
+    </div>
+  </section>
+
+  <CTAFinal />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 62ch; }
+  .timeline__list { list-style: none; padding: 0; margin-top: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .timeline__list li { display: flex; gap: 20px; align-items: baseline; border-left: 2px solid var(--sky); padding-left: 18px; }
+  .timeline__year { font-family: var(--font-display); font-weight: 700; color: var(--blue); min-width: 90px; }
+  .timeline__list p { color: var(--text-muted); }
+</style>

@@ -1,0 +1,26 @@
+[
+  {
+    "chiffre": "31 %",
+    "description": "des adultes dans le monde n'atteignent pas les niveaux d'activité physique recommandés par l'OMS (150 min/semaine).",
+    "source": "OMS, 2024",
+    "url": "https://www.who.int/fr/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity"
+  },
+  {
+    "chiffre": "88-90 %",
+    "description": "des maladies professionnelles reconnues en France sont des troubles musculosquelettiques (TMS).",
+    "source": "Assurance Maladie / INRS, 2024",
+    "url": "https://www.ameli.fr/assure/sante/themes/tms/comprendre-troubles-musculosquelettiques"
+  },
+  {
+    "chiffre": "11 M",
+    "description": "de journées de travail perdues en 2021 à cause des TMS, pour plus d'1 milliard d'euros de frais couverts par les entreprises.",
+    "source": "INRS, statistiques TMS",
+    "url": "https://www.inrs.fr/risques/tms-troubles-musculosquelettiques/statistiques.html"
+  },
+  {
+    "chiffre": "1 adulte sur 5",
+    "description": "déclare passer plus de 7 heures par jour en position assise.",
+    "source": "Santé publique France, baromètre activité physique 2021",
+    "url": "https://www.lamedicale.fr/vous-informer/activite-physique-7-francais-sur-10-observent-les-recommandations-de-l-oms"
+  }
+]

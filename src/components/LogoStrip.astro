@@ -1,0 +1,59 @@
+---
+interface LogoItem {
+  nom: string;
+  href?: string;
+}
+interface Props {
+  title?: string;
+  items: LogoItem[];
+}
+const { title, items } = Astro.props;
+---
+<div class="logo-strip">
+  {title && <p class="logo-strip__title">{title}</p>}
+  <div class="logo-strip__track">
+    {items.map((item) => (
+      item.href ? (
+        <a href={item.href} class="logo-strip__item" target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+          {item.nom}
+        </a>
+      ) : (
+        <span class="logo-strip__item">{item.nom}</span>
+      )
+    ))}
+  </div>
+</div>
+
+<style>
+  .logo-strip { display: flex; flex-direction: column; gap: 18px; }
+  .logo-strip__title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-align: center;
+  }
+  .logo-strip__track {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 36px;
+  }
+  .logo-strip__item {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    opacity: 0.5;
+    transition: opacity .25s var(--ease), color .25s var(--ease);
+    white-space: nowrap;
+  }
+  a.logo-strip__item:hover { opacity: 1; color: var(--blue); }
+
+  @media (min-width: 768px) {
+    .logo-strip__item { font-size: 20px; }
+  }
+</style>

@@ -1,0 +1,511 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import StatCard from '../../components/boost/StatCard.astro';
+import ComparatifTable from '../../components/boost/ComparatifTable.astro';
+import Accordion from '../../components/boost/Accordion.astro';
+import Timeline from '../../components/boost/Timeline.astro';
+import Calculateur from '../../components/boost/Calculateur.astro';
+import BoostLeadForm from '../../components/boost/BoostLeadForm.astro';
+import Tracking from '../../components/boost/Tracking.astro';
+import LogoStrip from '../../components/LogoStrip.astro';
+
+import stats from '../../data/boost-stats.json';
+import inaction from '../../data/boost-inaction.json';
+import benefices from '../../data/boost-benefices.json';
+import comparatif from '../../data/boost-comparatif.json';
+import timeline from '../../data/boost-timeline.json';
+import offres from '../../data/boost-offres.json';
+import objections from '../../data/boost-objections.json';
+import faq from '../../data/boost-faq.json';
+import entreprisesFormats from '../../data/entreprises-formats.json';
+import entreprisesClients from '../../data/entreprises-clients.json';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'BOOST ENTREPRISE™',
+    serviceType: 'Coaching sportif en entreprise',
+    provider: { '@type': 'Organization', name: 'GA Coachs' },
+    areaServed: ['Orléans', 'Olivet', 'Saran', 'Fleury-les-Aubrais'],
+    description: "BOOST ENTREPRISE™ : programme de coaching sportif en entreprise de GA Coachs, séances de 30 minutes, 1 à 2 fois par semaine, sur site.",
+    offers: offres.map((o) => ({
+      '@type': 'Offer',
+      name: o.nom,
+      price: o.prix.match(/\d+/)?.[0] ?? '',
+      priceCurrency: 'EUR',
+      description: `${o.frequence}, ${o.duree}`,
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.r },
+    })),
+  },
+];
+---
+<BaseLayout
+  title="BOOST ENTREPRISE™ — Coaching sportif en entreprise à Orléans | GA Coachs"
+  description="BOOST ENTREPRISE™ : 30 minutes pour améliorer la santé, l'énergie et la cohésion de vos équipes. Coaching sportif en entreprise à Orléans, par GA Coachs, partenaire Basic-Fit depuis 2018."
+  path="/entreprises/"
+  jsonLd={jsonLd}
+  stickyCtaHref="#lead-form"
+  stickyCtaLabel="Créer mon programme entreprise"
+>
+  <Tracking />
+
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: 'Entreprises', href: '/entreprises/' },
+    ]} />
+  </div>
+
+  <!-- Hero -->
+  <section class="boost-hero">
+    <div class="container boost-hero__inner">
+      <span class="boost-hero__label">BOOST ENTREPRISE™ · SPORT-SANTÉ AU TRAVAIL</span>
+      <h1>Le coaching sportif en entreprise pensé pour le monde du travail.</h1>
+      <p class="boost-hero__sub">30 minutes pour améliorer la santé, l'énergie et la cohésion de vos équipes.</p>
+      <p class="boost-hero__text">
+        Chez GA Coachs, nous avons repensé le coaching sportif en entreprise autour d'une réalité simple :
+        vos collaborateurs ont envie de prendre soin de leur santé, mais votre entreprise ne peut pas s'arrêter
+        de fonctionner pendant une heure. C'est pourquoi BOOST ENTREPRISE™ repose sur des séances courtes de
+        30 minutes, directement sur le lieu de travail, accessibles à tous et organisées 1 à 2 fois par semaine.
+      </p>
+      <ul class="boost-hero__pas">
+        <li>Pas besoin d'être sportif.</li>
+        <li>Pas besoin d'une salle de sport.</li>
+        <li>Pas besoin de bouleverser les journées de travail.</li>
+      </ul>
+      <div class="boost-hero__ctas">
+        <a href="#lead-form" class="btn btn--primary" data-track-click="boost_discovery_click">Demander une séance découverte</a>
+        <a href="#formats" class="btn btn--ghost">Découvrir BOOST ENTREPRISE™</a>
+      </div>
+      <p class="boost-hero__zone">Orléans · Métropole orléanaise · Déploiement national à venir</p>
+    </div>
+  </section>
+
+  <!-- Chiffres -->
+  <section class="section" id="chiffres">
+    <div class="container">
+      <span class="eyebrow">La réalité chiffrée</span>
+      <h2>La santé de vos équipes en chiffres.</h2>
+      <div class="grid grid--4 stats-grid">
+        {stats.map((s) => (
+          <StatCard chiffre={s.chiffre} description={s.description} source={s.source} url={s.url} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Inaction -->
+  <section class="boost-inaction">
+    <div class="container">
+      <span class="eyebrow eyebrow--dark">Le coût de l'inaction</span>
+      <h2>La santé de vos salariés n'est pas une dépense. L'inaction, elle, peut en devenir une.</h2>
+      <p class="boost-inaction__text">
+        Fatigue, sédentarité, stress, douleurs, TMS, désengagement… Pris individuellement, ces problèmes
+        semblent parfois anodins. À l'échelle d'une entreprise entière et sur plusieurs années, ils peuvent
+        devenir des enjeux humains, organisationnels et économiques considérables.
+      </p>
+      <div class="grid grid--4 inaction-grid">
+        {inaction.map((i) => (
+          <div class="inaction-card">
+            <h3>{i.label}</h3>
+            <p>{i.texte}</p>
+          </div>
+        ))}
+      </div>
+      <p class="boost-inaction__conclusion">
+        BOOST ENTREPRISE™ agit en prévention en installant une habitude simple : remettre régulièrement
+        les collaborateurs en mouvement.
+      </p>
+    </div>
+  </section>
+
+  <!-- Pourquoi 30 minutes -->
+  <section class="section" id="formats">
+    <div class="container">
+      <span class="eyebrow">Notre différence</span>
+      <h2>Pourquoi nos séances durent 30 minutes et pas 1 heure ?</h2>
+      <p class="lead">Parce que la meilleure séance n'est pas la plus longue. C'est celle à laquelle vos salariés participent réellement.</p>
+
+      <div class="comparatif-duree">
+        <div class="comparatif-duree__col">
+          <h3>Format classique 1h</h3>
+          <ul>
+            <li>1 heure à bloquer</li>
+            <li>Organisation plus complexe</li>
+            <li>Pause déjeuner largement mobilisée</li>
+            <li>Vestiaires potentiellement nécessaires</li>
+            <li>Participation plus difficile à maintenir</li>
+            <li>Plus difficile à intégrer plusieurs fois par semaine</li>
+          </ul>
+        </div>
+        <div class="comparatif-duree__vs">VS</div>
+        <div class="comparatif-duree__col comparatif-duree__col--highlight">
+          <h3>BOOST ENTREPRISE™ — 30 min</h3>
+          <ul>
+            <li>30 minutes seulement</li>
+            <li>Facile à intégrer dans la journée</li>
+            <li>1 à 2 rendez-vous réguliers par semaine</li>
+            <li>Accessible aux débutants</li>
+            <li>Peu ou pas de matériel</li>
+            <li>Possible dans les locaux ou en extérieur</li>
+            <li>Moins de friction organisationnelle</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="boost-equation">30 MINUTES × RÉGULARITÉ &gt; 1 HEURE × IRRÉGULARITÉ</p>
+    </div>
+  </section>
+
+  <!-- Bénéfices -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Pour votre entreprise</span>
+      <h2>Quand vos collaborateurs vont mieux, votre entreprise en bénéficie aussi.</h2>
+      <div class="grid grid--4 benefices-grid">
+        {benefices.map((b) => (
+          <div class="benefice-card card">
+            <h3>{b.titre}</h3>
+            <p>{b.texte}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GA Coachs vs coach seul -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Notre structure</span>
+      <h2>Pourquoi passer par GA Coachs plutôt que dépendre d'un seul intervenant ?</h2>
+      <p class="lead">Votre programme de sport-santé ne devrait pas dépendre de l'agenda d'une seule personne.</p>
+      <div class="comparatif-wrap">
+        <ComparatifTable rows={comparatif} />
+      </div>
+      <p class="boost-promesse">Un contrat. Un interlocuteur. Un programme. Plusieurs coachs disponibles.</p>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Mise en place</span>
+      <h2>Comment fonctionne BOOST ENTREPRISE™ ?</h2>
+      <Timeline steps={timeline} />
+    </div>
+  </section>
+
+  <!-- Offres -->
+  <section class="section" id="boost-pricing">
+    <div class="container">
+      <span class="eyebrow">Formules</span>
+      <h2>Deux formules simples pour démarrer.</h2>
+      <div class="grid grid--2 offres-grid">
+        {offres.map((o) => (
+          <div class={`offre-card card ${o.highlight ? 'offre-card--highlight' : ''}`}>
+            {o.badge && <span class="tag offre-card__badge">{o.badge}</span>}
+            <h3>{o.nom}</h3>
+            <p class="offre-card__freq">{o.frequence} · {o.duree}</p>
+            <p class="offre-card__prix">{o.prix}</p>
+            <p class="offre-card__desc">{o.description}</p>
+            <a href="#lead-form" class={`btn ${o.highlight ? 'btn--primary' : 'btn--ghost'}`}>{o.cta}</a>
+          </div>
+        ))}
+      </div>
+      <p class="offres-note">Les tarifs peuvent évoluer selon la localisation, le nombre de sites, les horaires et les besoins spécifiques.</p>
+    </div>
+  </section>
+
+  <!-- Upsell bilan -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Pour aller plus loin</span>
+      <h2>Et pour les salariés qui souhaitent aller plus loin ?</h2>
+      <div class="bilan-card card">
+        <h3>BOOST BILAN</h3>
+        <p>
+          Les salariés volontaires peuvent bénéficier d'un rendez-vous individuel de 30 minutes avec un coach :
+          un bilan forme et habitudes de vie pour faire le point sur l'activité physique, les habitudes, la mobilité,
+          les objectifs et les difficultés rencontrées, avec des recommandations adaptées.
+        </p>
+        <p class="bilan-card__disclaimer">Ce bilan n'est en aucun cas un diagnostic médical.</p>
+        <p class="bilan-card__prix">49 € HT / salarié</p>
+        <p class="bilan-card__contexte">Proposable au lancement, après quelques mois, ponctuellement, ou dans le cadre d'une semaine QVCT.</p>
+        <a href="#lead-form" class="btn btn--ghost">En savoir plus</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Écosystème / autres services -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Écosystème BOOST</span>
+      <h2>BOOST ENTREPRISE™, ce n'est pas qu'une séance.</h2>
+      <p class="lead">Ateliers mobilité, prévention du dos, réveil musculaire, challenges, événements sportifs, journées sport-santé : le programme peut s'enrichir selon vos besoins.</p>
+      <div class="grid grid--3 ecosysteme-grid">
+        {entreprisesFormats.slice(0, 6).map((f) => (
+          <a href={`/entreprises/${f.slug}/`} class="ecosysteme-card card">
+            <h3>{f.nom}</h3>
+            <p>{f.positionnement}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculateur -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Simulateur</span>
+      <h2>Combien coûte BOOST par salarié ?</h2>
+      <div class="calculateur-wrap">
+        <Calculateur />
+      </div>
+    </div>
+  </section>
+
+  <!-- Anti-objections -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Vos questions</span>
+      <h2>Tout ce qui pourrait vous empêcher de commencer. Et pourquoi ce n'est probablement pas un problème.</h2>
+      <div class="objections-wrap">
+        <Accordion items={objections.map((o) => ({ q: o.objection, r: o.reponse }))} trackEvent="boost_faq_open" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Preuve sociale -->
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Ils nous font confiance</span>
+      <h2>Ils ont choisi de faire bouger leurs équipes.</h2>
+      <div class="clients-strip">
+        <LogoStrip title="Coaching déjà réalisé chez" items={entreprisesClients} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <span class="eyebrow">FAQ</span>
+      <h2>Toutes vos questions sur BOOST ENTREPRISE™.</h2>
+      <div class="faq-wrap">
+        <Accordion items={faq} trackEvent="boost_faq_open" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Formulaire -->
+  <section class="section section--tint" id="lead-form">
+    <div class="container">
+      <span class="eyebrow">Étudier mon projet</span>
+      <h2>Parlons de votre équipe.</h2>
+      <p class="lead">Réponse sous 24h ouvrées.</p>
+      <div class="lead-form-wrap">
+        <BoostLeadForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- Sources -->
+  <section class="section boost-sources">
+    <div class="container">
+      <h2>Sources</h2>
+      <ul>
+        {stats.map((s) => (
+          <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.source}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={[
+        { label: 'Nos expertises', href: '/coaching-sportif/', meta: 'Coaching sportif' },
+        { label: 'Mal de dos en entreprise', href: '/entreprises/mal-de-dos/', meta: 'Prévention' },
+        { label: 'Marche Club entreprise', href: '/entreprises/marche-club/', meta: 'Format accessible' },
+      ]} />
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <section class="boost-final-cta">
+    <div class="container boost-final-cta__inner">
+      <h2>Et si vous commenciez simplement par 30 minutes ?</h2>
+      <p>
+        Pas besoin de transformer votre entreprise en salle de sport. Commencez simplement par remettre
+        vos équipes en mouvement. 30 minutes. Un coach. Vos collaborateurs. Et construisons la suite ensemble.
+      </p>
+      <div class="boost-final-cta__ctas">
+        <a href="#lead-form" class="btn btn--on-dark" data-track-click="boost_discovery_click">Organiser une séance découverte</a>
+        <a href="#lead-form" class="btn btn--ghost-on-dark" data-track-click="boost_quote_click">Demander un devis</a>
+      </div>
+      <p class="boost-final-cta__micro">Réponse sous 24h ouvrées · Programme adapté à votre entreprise</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .boost-hero {
+    padding: 56px 0 44px;
+    background: radial-gradient(circle at 85% 0%, var(--ice), var(--white) 55%);
+  }
+  .boost-hero__inner { max-width: 68ch; }
+  .boost-hero__label {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-dim);
+    background: var(--ice);
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  .boost-hero h1 { margin-top: 16px; font-size: clamp(32px, 6vw, 52px); }
+  .boost-hero__sub { margin-top: 16px; font-size: 19px; font-weight: 600; color: var(--navy); }
+  .boost-hero__text { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  .boost-hero__pas { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .boost-hero__pas li { font-size: 14px; color: var(--text-muted); position: relative; padding-left: 18px; }
+  .boost-hero__pas li::before { content: '—'; position: absolute; left: 0; color: var(--blue); }
+  .boost-hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .boost-hero__zone { margin-top: 22px; font-size: 12px; color: var(--text-muted); }
+
+  .eyebrow--dark { color: var(--sky); }
+
+  .stats-grid { margin-top: 32px; }
+
+  .boost-inaction {
+    padding: 72px 0;
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+  }
+  .boost-inaction h2 { color: var(--white); margin-top: 12px; font-size: clamp(26px, 4vw, 38px); max-width: 26ch; }
+  .boost-inaction__text { margin-top: 18px; color: rgba(255,255,255,0.65); max-width: 62ch; }
+  .inaction-grid { margin-top: 32px; }
+  .inaction-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-md);
+    padding: 20px;
+  }
+  .inaction-card h3 { color: var(--white); font-size: 16px; }
+  .inaction-card p { margin-top: 8px; color: rgba(255,255,255,0.6); font-size: 13px; }
+  .boost-inaction__conclusion { margin-top: 36px; font-size: 18px; font-weight: 600; color: var(--white); max-width: 50ch; }
+
+  .lead { margin-top: 14px; color: var(--text-muted); max-width: 60ch; }
+
+  .comparatif-duree {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+    align-items: stretch;
+  }
+  .comparatif-duree__col {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .comparatif-duree__col h3 { font-size: 17px; margin-bottom: 14px; }
+  .comparatif-duree__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .comparatif-duree__col li { font-size: 14px; color: var(--text-muted); padding-left: 18px; position: relative; }
+  .comparatif-duree__col li::before { content: '–'; position: absolute; left: 0; color: var(--text-muted); }
+  .comparatif-duree__col--highlight { border-color: var(--blue); background: var(--ice); }
+  .comparatif-duree__col--highlight li::before { content: '✓'; color: var(--blue); }
+  .comparatif-duree__col--highlight li { color: var(--navy); }
+  .comparatif-duree__vs {
+    align-self: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--sky);
+    font-size: 14px;
+  }
+  .boost-equation {
+    margin-top: 36px;
+    text-align: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(16px, 3vw, 24px);
+    color: var(--navy);
+  }
+
+  .benefices-grid { margin-top: 32px; }
+  .benefice-card { padding: 22px; }
+  .benefice-card h3 { font-size: 16px; }
+  .benefice-card p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .comparatif-wrap { margin-top: 28px; }
+  .boost-promesse { margin-top: 24px; font-weight: 600; font-size: 16px; color: var(--navy); }
+
+  .offres-grid { margin-top: 32px; }
+  .offre-card { padding: 30px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+  .offre-card__badge { align-self: flex-start; }
+  .offre-card h3 { font-size: 20px; margin-top: 6px; }
+  .offre-card__freq { color: var(--text-muted); font-size: 14px; }
+  .offre-card__prix { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--navy); margin-top: 6px; }
+  .offre-card__desc { color: var(--text-muted); font-size: 14px; margin-bottom: 8px; }
+  .offre-card--highlight { border-color: var(--blue); box-shadow: 0 24px 44px -30px rgba(47,111,237,0.5); }
+  .offres-note { margin-top: 20px; font-size: 12px; color: var(--text-muted); }
+
+  .bilan-card { padding: 32px; margin-top: 28px; max-width: 62ch; }
+  .bilan-card h3 { font-size: 20px; }
+  .bilan-card p { margin-top: 12px; color: var(--text-muted); font-size: 14px; }
+  .bilan-card__disclaimer { font-style: italic; font-size: 12px; }
+  .bilan-card__prix { font-family: var(--font-display); font-weight: 700; font-size: 24px; color: var(--navy); }
+  .bilan-card .btn { margin-top: 12px; }
+
+  .ecosysteme-grid { margin-top: 32px; }
+  .ecosysteme-card { display: block; padding: 22px; }
+  .ecosysteme-card h3 { font-size: 16px; }
+  .ecosysteme-card p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .calculateur-wrap, .objections-wrap, .faq-wrap, .lead-form-wrap { margin-top: 32px; }
+
+  .clients-strip { margin-top: 28px; }
+  .clients-marquee { margin-top: 24px; }
+
+  .preuve-placeholder {
+    margin-top: 28px; padding: 40px;
+    border: 1px dashed var(--line); border-radius: var(--radius-md);
+    background: var(--white);
+    display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+    color: var(--text-muted);
+  }
+
+  .boost-sources ul { margin-top: 16px; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .boost-sources a { color: var(--blue); font-size: 13px; text-decoration: underline; }
+
+  .boost-final-cta {
+    background: linear-gradient(135deg, var(--blue-dim), var(--blue));
+    padding: 80px 0;
+  }
+  .boost-final-cta__inner { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .boost-final-cta h2 { color: var(--white); font-size: clamp(28px, 5vw, 42px); max-width: 22ch; }
+  .boost-final-cta p { color: rgba(255,255,255,0.85); max-width: 52ch; }
+  .boost-final-cta__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px; }
+  .btn--ghost-on-dark {
+    background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4);
+  }
+  .btn--ghost-on-dark:hover { border-color: var(--white); }
+  .boost-final-cta__micro { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,0.7); }
+
+  @media (min-width: 900px) {
+    .comparatif-duree { flex-direction: row; align-items: stretch; }
+    .comparatif-duree__col { flex: 1; }
+  }
+</style>

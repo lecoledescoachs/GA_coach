@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Confidentialité — GA Coachs"
+  description="Politique de confidentialité du site GA Coachs."
+  path="/confidentialite/"
+>
+  <section class="section">
+    <div class="container legal">
+      <h1>Politique de confidentialité</h1>
+      <p class="legal__intro">
+        Cette page explique quelles données sont collectées sur gacoachs.fr, pourquoi, et comment les exercer vos droits.
+      </p>
+
+      <h2>Responsable du traitement</h2>
+      <p>
+        Garry Babaud, exerçant en Entreprise Individuelle (EI) sous le nom commercial GA Coachs, est responsable
+        du traitement des données collectées sur ce site.
+      </p>
+
+      <h2>Données collectées</h2>
+      <p>Deux sources de données existent sur ce site :</p>
+
+      <h3>1. Formulaires de contact et de demande (trouver un coach, contact, BOOST Entreprise)</h3>
+      <p>
+        Lorsque vous remplissez un formulaire, les données que vous saisissez (nom, email, téléphone, entreprise,
+        message, etc.) sont transmises via Netlify Forms, le service de traitement de formulaires de notre
+        hébergeur Netlify, puis nous sont communiquées afin de répondre à votre demande.
+      </p>
+      <p>Ces données ne sont utilisées que pour :</p>
+      <ul>
+        <li>répondre à votre demande de contact ou de mise en relation avec un coach ;</li>
+        <li>étudier votre projet si vous êtes une entreprise (BOOST Entreprise) ;</li>
+        <li>vous recontacter dans le cadre de cette demande.</li>
+      </ul>
+      <p>Elles ne sont ni revendues, ni utilisées à des fins publicitaires par des tiers.</p>
+
+      <h3>2. Mesure d'audience</h3>
+      <p>
+        Ce site utilise Plausible Analytics, un outil de mesure d'audience qui ne dépose aucun cookie et ne
+        collecte aucune donnée personnelle identifiable (pas d'adresse IP conservée, pas de profilage). À ce
+        titre, il est exempté de consentement au titre des recommandations de la CNIL, et aucun bandeau cookies
+        n'est nécessaire pour cet usage.
+      </p>
+
+      <h2>Durée de conservation</h2>
+      <p>
+        Les données transmises via les formulaires sont conservées le temps nécessaire au traitement de votre
+        demande, puis supprimées ou archivées conformément aux obligations légales applicables.
+      </p>
+
+      <h2>Vos droits</h2>
+      <p>
+        Conformément au Règlement Général sur la Protection des Données (RGPD), vous disposez d'un droit d'accès,
+        de rectification, d'effacement et d'opposition concernant vos données personnelles. Pour exercer ces
+        droits, vous pouvez nous contacter à l'adresse : <a href="mailto:ga.coachs@gmail.com">ga.coachs@gmail.com</a>.
+      </p>
+
+      <h2>Hébergement des données</h2>
+      <p>
+        Les données transitant par les formulaires du site sont hébergées par Netlify, Inc.
+        (512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis).
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pour toute question relative à cette politique de confidentialité ou à vos données personnelles :
+        <a href="mailto:ga.coachs@gmail.com">ga.coachs@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { max-width: 68ch; }
+  .legal__intro { margin-top: 16px; color: var(--text-muted); }
+  .legal h2 { margin-top: 32px; font-size: 18px; }
+  .legal h3 { margin-top: 24px; font-size: 15px; }
+  .legal p, .legal ul { margin-top: 12px; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+  .legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .legal a { color: var(--blue); text-decoration: underline; }
+</style>

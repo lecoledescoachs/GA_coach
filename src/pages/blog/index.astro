@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import articles from '../../data/articles.json';
+
+const sorted = [...articles].sort((a, b) => b.datePublication.localeCompare(a.datePublication));
+---
+<BaseLayout
+  title="Blog — GA Coachs"
+  description="Conseils et actualités du réseau GA Coachs, coachs sportifs partenaires de Basic-Fit à Orléans."
+  path="/blog/"
+>
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Blog</span>
+      <h1>Nos articles.</h1>
+      <div class="articles-grid">
+        {sorted.map((a) => (
+          <a href={`/blog/${a.slug}/`} class="article-card card">
+            <span class="article-card__date">{new Date(a.datePublication).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <h2>{a.titre}</h2>
+            <p>{a.extrait}</p>
+            <span class="article-card__cta">Lire l'article →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .articles-grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  .article-card { display: block; padding: 26px; }
+  .article-card__date { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+  .article-card h2 { font-size: 19px; margin-top: 10px; }
+  .article-card p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+  .article-card__cta { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 14px; color: var(--blue); }
+
+  @media (min-width: 768px) {
+    .articles-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

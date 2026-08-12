@@ -1,0 +1,208 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import FormationBadge from '../../components/FormationBadge.astro';
+import FormationLogosMarquee from '../../components/FormationLogosMarquee.astro';
+import SocialLink from '../../components/SocialLink.astro';
+import AvisTemoignages from '../../components/AvisTemoignages.astro';
+import CoachStats from '../../components/CoachStats.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import coaches from '../../data/coaches.json';
+import salles from '../../data/salles.json';
+import villes from '../../data/villes.json';
+import expertises from '../../data/expertises.json';
+
+export function getStaticPaths() {
+  return coaches.map((c) => ({ params: { slug: c.slug }, props: { coach: c } }));
+}
+
+const { coach } = Astro.props;
+const salle = salles.find((s) => s.slug === coach.salleSlug);
+const ville = villes.find((v) => v.salleSlugs.includes(coach.salleSlug));
+const expertisesLiees = expertises.filter((e) =>
+  e.sousThemes.some((t: string) => coach.specialites.includes(t) || coach.tags.includes(t))
+);
+const autresCoachsSalle = coaches.filter((c) => c.salleSlug === coach.salleSlug && c.slug !== coach.slug);
+const autresSalles = (coach.autresSalles || []).map((slug: string) => salles.find((s) => s.slug === slug)).filter(Boolean);
+
+const relatedLinks = [
+  ...(salle ? [{ label: salle.nom, href: `/salles/${salle.slug}/`, meta: 'Salle' }] : []),
+  ...autresSalles.map((s: any) => ({ label: s.nom, href: `/salles/${s.slug}/`, meta: 'Intervient aussi ici' })),
+  ...(ville ? [{ label: `Coach sportif à ${ville.nom}`, href: `/coach-sportif-${ville.slug}/`, meta: 'Zone locale' }] : []),
+  ...expertisesLiees.map((e) => ({ label: e.nom, href: `/${e.slug}/`, meta: 'Expertise' })),
+  ...autresCoachsSalle.map((c) => ({ label: `${c.prenom} ${c.nom}`, href: `/coachs/${c.slug}/`, meta: 'Autre coach de la salle' })),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: `${coach.prenom} ${coach.nom}`,
+  jobTitle: 'Coach sportif',
+  worksFor: { '@type': 'Organization', name: 'GA Coachs' },
+  description: coach.presentation,
+  ...(salle ? { workLocation: { '@type': 'Place', name: salle.nom, address: salle.ville } } : {}),
+  ...(coach.avisGoogle
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: coach.avisGoogle.note,
+          reviewCount: coach.avisGoogle.nombreAvis,
+        },
+      }
+    : {}),
+};
+---
+<BaseLayout
+  title={`${coach.prenom} ${coach.nom}, coach sportif — GA Coachs`}
+  description={`Découvrez ${coach.prenom} ${coach.nom}, coach sportif GA Coachs${salle ? ` à ${salle.nom}` : ''}. Spécialités : ${coach.specialites.join(', ')}.`}
+  path={`/coachs/${coach.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: 'Trouver un coach', href: '/trouver-un-coach/' },
+      { label: `${coach.prenom} ${coach.nom}`, href: `/coachs/${coach.slug}/` },
+    ]} />
+  </div>
+  <section class="section coach-hero">
+    <div class="container coach-hero__inner">
+      <div class="coach-hero__photo-col">
+        <img src={coach.photo} alt={`${coach.prenom} ${coach.nom}`} width="280" height="373" class="coach-hero__photo" />
+        {coach.formationsDetail && (
+          <FormationLogosMarquee formations={coach.formationsDetail} />
+        )}
+      </div>
+      <div>
+        <span class="eyebrow">{salle?.nom}</span>
+        <h1>{coach.prenom} {coach.nom}</h1>
+        {coach.role && <p class="coach-hero__role">{coach.role}</p>}
+        <div class="coach-hero__tags">
+          {coach.tags.map((t: string) => <span class="tag">{t}</span>)}
+        </div>
+        <p class="coach-hero__presentation">{coach.presentation}</p>
+        {coach.reseauSocial && (
+          <div class="coach-hero__social">
+            <SocialLink reseau={coach.reseauSocial.type} url={coach.reseauSocial.url} />
+          </div>
+        )}
+        <a href="/contact/" class="btn btn--primary">Contacter ce coach</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container coach-details">
+      <div>
+        <h2>Public cible</h2>
+        <p>{coach.publicCible}</p>
+      </div>
+      <div>
+        <h2>Spécialités</h2>
+        <ul>{coach.specialites.map((s: string) => <li>{s}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Diplômes</h2>
+        <ul>{coach.diplomes.map((d: string) => <li>{d}</li>)}</ul>
+      </div>
+      <div>
+        <h2>Formations</h2>
+        {coach.formationsDetail && coach.formationsDetail.length > 0 ? (
+          <div class="formation-badges">
+            {coach.formationsDetail.map((f: { nom: string; organisme?: string; logo?: string }) => (
+              <FormationBadge nom={f.nom} organisme={f.organisme} logo={f.logo} />
+            ))}
+          </div>
+        ) : (
+          <ul>{coach.formations.map((f: string) => <li>{f}</li>)}</ul>
+        )}
+      </div>
+      <div>
+        <h2>Méthode</h2>
+        <p>{coach.methode}</p>
+      </div>
+      <div>
+        <h2>Résultats</h2>
+        <p>{coach.resultats}</p>
+      </div>
+      {(coach.rcPro || coach.cartePro) && (
+        <div>
+          <h2>Identification professionnelle</h2>
+          {coach.rcPro && <p>Assurance RC Pro : {coach.rcPro}</p>}
+          {coach.cartePro && <p>Carte professionnelle : {coach.cartePro}</p>}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Résultats</span>
+      <h2>Le travail de {coach.prenom} en chiffres.</h2>
+      <div style="margin-top: 28px;">
+        <CoachStats prenom={coach.prenom} stats={coach.stats} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <span class="eyebrow">Avis & témoignages</span>
+      <h2>Ce que disent les clients de {coach.prenom}.</h2>
+      <div style="margin-top: 28px;">
+        <AvisTemoignages prenom={coach.prenom} avisGoogle={coach.avisGoogle} temoignagesVideo={coach.temoignagesVideo} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal titre={`Envie de travailler avec ${coach.prenom} ?`} bouton="Prendre contact" />
+</BaseLayout>
+
+<style>
+  .coach-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .coach-hero__photo-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 240px;
+    flex-shrink: 0;
+  }
+  .coach-hero__photo {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    background: var(--ice);
+  }
+  .coach-hero__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .coach-hero__role { margin-top: 6px; color: var(--blue-dim); font-weight: 600; font-size: 14px; }
+  .coach-hero__presentation { margin-top: 18px; color: var(--text-muted); max-width: 60ch; }
+  .coach-hero__social { margin-top: 16px; }
+  .coach-hero .btn { margin-top: 24px; }
+
+  .coach-details {
+    display: grid;
+    gap: 28px;
+    grid-template-columns: 1fr;
+  }
+  .coach-details h2 { font-size: 16px; margin-bottom: 8px; }
+  .coach-details p, .coach-details ul { color: var(--text-muted); font-size: 14px; }
+  .coach-details ul { padding-left: 18px; }
+  .formation-badges { display: flex; flex-direction: column; gap: 8px; }
+
+  @media (min-width: 640px) {
+    .coach-hero__inner { flex-direction: row; align-items: flex-start; }
+    .coach-details { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>

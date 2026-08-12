@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import articles from '../../data/articles.json';
+import expertisesData from '../../data/expertises.json';
+import villesData from '../../data/villes.json';
+import sallesData from '../../data/salles.json';
+import entreprisesFormatsData from '../../data/entreprises-formats.json';
+
+export function getStaticPaths() {
+  return articles.map((a) => ({ params: { article: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props;
+
+const expertisesLiees = expertisesData.filter((e) => article.expertisesLiees?.includes(e.slug));
+const villesLiees = villesData.filter((v) => article.villesLiees?.includes(v.slug));
+const sallesLiees = sallesData.filter((s) => article.sallesLiees?.includes(s.slug));
+const entreprisesLiees = entreprisesFormatsData.filter((f) => article.entreprisesLiees?.includes(f.slug));
+
+const relatedLinks = [
+  ...expertisesLiees.map((e) => ({ label: e.nom, href: `/${e.slug}/`, meta: 'Expertise' })),
+  ...villesLiees.map((v) => ({ label: `Coach sportif à ${v.nom}`, href: `/coach-sportif-${v.slug}/`, meta: 'Zone locale' })),
+  ...sallesLiees.map((s) => ({ label: s.nom, href: `/salles/${s.slug}/`, meta: 'Salle' })),
+  ...entreprisesLiees.map((f) => ({ label: f.nom, href: `/entreprises/${f.slug}/`, meta: 'Entreprises' })),
+  ...(article.entreprisesBoost ? [{ label: 'BOOST ENTREPRISE™', href: '/entreprises/', meta: 'Coaching sportif en entreprise' }] : []),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.titre,
+  description: article.extrait,
+  datePublished: article.datePublication,
+  author: { '@type': 'Organization', name: 'GA Coachs' },
+  publisher: { '@type': 'Organization', name: 'GA Coachs' },
+};
+---
+<BaseLayout
+  title={`${article.titre} — Blog GA Coachs`}
+  description={article.extrait}
+  path={`/blog/${article.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: 'Blog', href: '/blog/' },
+      { label: article.titre, href: `/blog/${article.slug}/` },
+    ]} />
+  </div>
+
+  <article class="section article">
+    <div class="container article__inner">
+      <span class="eyebrow">Blog GA Coachs</span>
+      <h1>{article.titre}</h1>
+      <p class="article__intro">{article.intro}</p>
+
+      {article.enBref && (
+        <div class="article__enbref">
+          <span class="article__enbref-label">En bref</span>
+          <ul>
+            {article.enBref.map((point: string) => <li>{point}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {article.sections.map((s: { titre: string; texte: string }) => (
+        <div class="article__section">
+          <h2>{s.titre}</h2>
+          <p>{s.texte}</p>
+        </div>
+      ))}
+
+      <a href={article.ctaHref} class="btn btn--primary article__cta">{article.ctaLabel}</a>
+    </div>
+  </article>
+
+  <section class="section section--tint">
+    <div class="container">
+      <RelatedLinks title="Lié à cet article" links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal />
+</BaseLayout>
+
+<style>
+  .article__inner { max-width: 68ch; }
+  .article__intro { margin-top: 16px; font-size: 17px; color: var(--text-muted); }
+
+  .article__enbref {
+    margin-top: 24px;
+    background: var(--ice);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+  }
+  .article__enbref-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-dim);
+  }
+  .article__enbref ul { margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .article__enbref li { font-size: 14px; color: var(--navy); }
+
+  .article__section { margin-top: 32px; }
+  .article__section h2 { font-size: 20px; margin-bottom: 10px; }
+  .article__section p { color: var(--text-muted); }
+  .article__cta { margin-top: 36px; }
+</style>

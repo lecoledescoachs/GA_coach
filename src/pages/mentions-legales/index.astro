@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Mentions légales — GA Coachs"
+  description="Mentions légales du site GA Coachs."
+  path="/mentions-legales/"
+>
+  <section class="section">
+    <div class="container legal">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>
+        Le site gacoachs.fr est édité par Garry Babaud, exerçant en Entreprise Individuelle (EI)
+        sous le nom commercial <strong>GA Coachs</strong>.
+      </p>
+      <ul>
+        <li>Forme juridique : Entreprise Individuelle (EI)</li>
+        <li>Nom commercial / marque utilisée : GA Coachs</li>
+        <li>SIRET : 832 643 092 00014</li>
+        <li>Adresse du siège : 1 rue des Bas Champs, 45140 Ingré</li>
+        <li>Email de contact : <a href="mailto:ga.coachs@gmail.com">ga.coachs@gmail.com</a></li>
+      </ul>
+
+      <h2>Directeur de la publication</h2>
+      <p>Garry Babaud.</p>
+
+      <h2>Hébergement</h2>
+      <p>
+        Le site est hébergé par Netlify, Inc.<br />
+        512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis.<br />
+        Site web : <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">netlify.com</a>
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        L'ensemble des contenus présents sur ce site (textes, images, logos, éléments graphiques) est la
+        propriété de GA Coachs, sauf mention contraire, et ne peut être reproduit sans autorisation préalable.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pour toute question relative au site ou à son contenu, vous pouvez nous contacter à l'adresse :
+        <a href="mailto:ga.coachs@gmail.com">ga.coachs@gmail.com</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal { max-width: 68ch; }
+  .legal h2 { margin-top: 32px; font-size: 18px; }
+  .legal p, .legal ul { margin-top: 12px; color: var(--text-muted); font-size: 15px; line-height: 1.6; }
+  .legal ul { padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+  .legal a { color: var(--blue); text-decoration: underline; }
+  .legal__note { margin-top: 36px; font-size: 13px; font-style: italic; padding: 16px 18px; border: 1px dashed var(--line); border-radius: var(--radius-sm); }
+</style>

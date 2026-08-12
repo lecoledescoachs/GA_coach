@@ -1,0 +1,21 @@
+[
+  {
+    "nom": "BOOST ESSENTIEL",
+    "frequence": "1 séance / semaine",
+    "duree": "30 minutes",
+    "prix": "299 € HT / mois",
+    "description": "Idéal pour commencer.",
+    "cta": "Découvrir BOOST",
+    "highlight": false
+  },
+  {
+    "nom": "BOOST PERFORMANCE",
+    "badge": "LE PLUS CHOISI",
+    "frequence": "2 séances / semaine",
+    "duree": "30 minutes",
+    "prix": "499 € HT / mois",
+    "description": "Pour installer une véritable régularité.",
+    "cta": "Mettre en place BOOST",
+    "highlight": true
+  }
+]

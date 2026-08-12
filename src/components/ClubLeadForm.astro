@@ -1,0 +1,70 @@
+---
+---
+<form class="club-form" aria-label="Demande pour mon club sportif" name="club-lead" method="POST" data-netlify="true" action="/merci/">
+  <input type="hidden" name="form-name" value="club-lead" />
+  <div class="club-form__grid">
+    <label>
+      Club / association
+      <input type="text" name="club" required autocomplete="organization" />
+    </label>
+    <label>
+      Sport pratiqué
+      <input type="text" name="sport" required placeholder="Football, judo, natation..." />
+    </label>
+    <label>
+      Nombre d'athlètes concernés
+      <input type="text" name="nombre_athletes" placeholder="ex. 15" />
+    </label>
+    <label>
+      Catégorie d'âge
+      <select name="categorie_age">
+        <option value="jeunes">Jeunes (moins de 18 ans)</option>
+        <option value="adultes">Adultes</option>
+        <option value="mixte">Mixte, plusieurs catégories</option>
+      </select>
+    </label>
+    <label>
+      Nom et prénom
+      <input type="text" name="nom" required autocomplete="name" />
+    </label>
+    <label>
+      Fonction au sein du club
+      <input type="text" name="fonction" placeholder="Entraîneur, président, parent..." />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" required autocomplete="email" />
+    </label>
+    <label>
+      Téléphone (facultatif)
+      <input type="tel" name="telephone" autocomplete="tel" />
+    </label>
+  </div>
+  <label class="club-form__message">
+    Message (facultatif)
+    <textarea name="message" rows="4" placeholder="Décrivez votre besoin, vos contraintes d'horaires, votre niveau de pratique..."></textarea>
+  </label>
+  <button type="submit" class="btn btn--primary">Parler de mon club à GA Coachs</button>
+  <p class="club-form__note">Réponse sous 48h ouvrées. PLACEHOLDER : vérifier l'activation de Netlify Forms avant mise en production.</p>
+</form>
+
+<style>
+  .club-form { display: flex; flex-direction: column; gap: 20px; max-width: 720px; }
+  .club-form__grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .club-form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; }
+  .club-form input, .club-form select, .club-form textarea {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 15px;
+    min-height: 48px;
+    background: var(--white);
+  }
+  .club-form textarea { min-height: 100px; resize: vertical; }
+  .club-form__note { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+
+  @media (min-width: 700px) {
+    .club-form__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

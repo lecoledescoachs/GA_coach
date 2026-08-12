@@ -1,0 +1,121 @@
+---
+import salles from '../data/salles.json';
+
+// Positions fixes en pourcentage pour une mise en page stable (placeholder géographique simplifié)
+const positions = [
+  { x: 50, y: 18 },
+  { x: 20, y: 55 },
+  { x: 78, y: 60 },
+  { x: 38, y: 88 },
+];
+const nodes = salles.map((s, i) => ({ ...s, pos: positions[i % positions.length] }));
+const hub = { x: 50, y: 50 };
+---
+<div class="reseau" role="img" aria-label={`Carte du réseau GA Coachs reliant ${nodes.length} salles Basic-Fit partenaires`}>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="reseau__lines" aria-hidden="true">
+    {nodes.map((n) => (
+      <line
+        x1={hub.x} y1={hub.y} x2={n.pos.x} y2={n.pos.y}
+        class="reseau__line"
+      />
+    ))}
+  </svg>
+
+  <div class="reseau__hub" style={`left:${hub.x}%; top:${hub.y}%;`}>
+    <span>GA</span>
+  </div>
+
+  {nodes.map((n) => (
+    <a href={`/salles/${n.slug}/`} class="reseau__node" style={`left:${n.pos.x}%; top:${n.pos.y}%;`}>
+      <span class="reseau__dot"></span>
+      <span class="reseau__label">{n.nom}</span>
+    </a>
+  ))}
+</div>
+
+<style>
+  .reseau {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .reseau__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .reseau__line {
+    stroke: var(--sky);
+    stroke-width: 0.4;
+    stroke-dasharray: 4 3;
+    opacity: 0.55;
+    stroke-dashoffset: 0;
+  }
+  .reseau.is-visible .reseau__line {
+    animation: dash-flow 6s linear infinite;
+  }
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -140; }
+  }
+
+  .reseau__hub {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    box-shadow: 0 0 0 8px rgba(47,111,237,0.12);
+    z-index: 2;
+  }
+
+  .reseau__node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 2;
+  }
+  .reseau__dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--blue);
+    border: 3px solid var(--white);
+    box-shadow: 0 4px 12px rgba(47,111,237,0.4);
+    transition: transform .25s var(--ease);
+  }
+  .reseau__node:hover .reseau__dot { transform: scale(1.25); }
+  .reseau__label {
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--white);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    color: var(--navy);
+  }
+</style>
+
+<script>
+  const el = document.querySelector('.reseau');
+  if (el && 'IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) el.classList.add('is-visible');
+      });
+    }, { threshold: 0.3 });
+    obs.observe(el);
+  } else {
+    el?.classList.add('is-visible');
+  }
+</script>

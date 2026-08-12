@@ -1,0 +1,119 @@
+---
+const nav = [
+  { href: '/trouver-un-coach/', label: 'Trouver un coach' },
+  { href: '/salles/', label: 'Nos salles' },
+  { href: '/coaching-sportif/', label: 'Nos expertises' },
+  { href: '/a-propos/', label: 'À propos' },
+];
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="logo" aria-label="GA Coachs, accueil">
+      <span class="logo__mark">GA</span><span class="logo__word">Coachs</span>
+    </a>
+
+    <nav class="nav" aria-label="Navigation principale">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="/trouver-un-coach/" class="btn btn--primary header-cta">Trouver mon coach</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <ul>
+      {nav.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+      <li><a href="/entreprises/">Entreprises</a></li>
+      <li><a href="/blog/">Blog</a></li>
+      <li><a href="/rejoindre/">Rejoindre GA Coachs</a></li>
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+    <a href="/trouver-un-coach/" class="btn btn--primary" style="width:100%; margin-top:8px;">Trouver mon coach</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+  }
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .logo__mark {
+    background: var(--navy);
+    color: var(--white);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+  .nav { display: none; }
+  .nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
+  .nav a { font-size: 15px; font-weight: 500; color: var(--navy); }
+  .nav a:hover { color: var(--blue); }
+
+  .header-actions { display: flex; align-items: center; gap: 12px; }
+  .header-cta { display: none; }
+
+  .burger {
+    width: 44px; height: 44px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    background: transparent; border: 1px solid var(--line); border-radius: 10px;
+  }
+  .burger span { width: 20px; height: 2px; background: var(--navy); border-radius: 2px; }
+
+  .mobile-nav {
+    border-top: 1px solid var(--line);
+    background: var(--white);
+    padding: 16px 20px 24px;
+  }
+  .mobile-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .mobile-nav a { display: block; padding: 12px 4px; font-weight: 500; border-bottom: 1px solid var(--line); min-height: 44px; }
+
+  @media (min-width: 900px) {
+    .nav { display: block; }
+    .header-cta { display: inline-flex; }
+    .burger { display: none; }
+    .mobile-nav { display: none; }
+  }
+</style>
+
+<script>
+  const burger = document.getElementById('burger');
+  const mobileNav = document.getElementById('mobile-nav');
+  burger?.addEventListener('click', () => {
+    const isHidden = mobileNav?.hasAttribute('hidden');
+    if (isHidden) {
+      mobileNav?.removeAttribute('hidden');
+      burger.setAttribute('aria-expanded', 'true');
+    } else {
+      mobileNav?.setAttribute('hidden', '');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>

@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import CoachCard from '../../components/CoachCard.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import LogoMarquee from '../../components/LogoMarquee.astro';
+import expertisesData from '../../data/expertises.json';
+import coaches from '../../data/coaches.json';
+import salles from '../../data/salles.json';
+import villes from '../../data/villes.json';
+import objectifsData from '../../data/objectifs.json';
+import clubsClients from '../../data/clubs-clients.json';
+
+export function getStaticPaths() {
+  return expertisesData.map((e) => ({ params: { expertise: e.slug }, props: { expertise: e } }));
+}
+
+const { expertise } = Astro.props;
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+const coachsSpecialises = coaches.filter((c) =>
+  c.specialites.some((s: string) => expertise.sousThemes.includes(s)) || c.tags.some((t: string) => expertise.sousThemes.includes(t))
+);
+
+// Villes où cette expertise est réellement disponible (au moins un coach spécialisé rattaché)
+const sallesConcernees = new Set(coachsSpecialises.map((c) => c.salleSlug));
+const villesConcernees = villes.filter((v) => v.salleSlugs.some((s: string) => sallesConcernees.has(s)));
+
+// Objectifs enfants de cette expertise, uniquement ceux réellement générés (au moins un coach rattaché)
+const objectifsEnfants = objectifsData.filter(
+  (o) => o.expertiseParente === expertise.slug && coaches.some((c) => c.tags.includes(o.sousTheme) || c.specialites.includes(o.sousTheme))
+);
+
+const relatedLinks = [
+  ...objectifsEnfants.map((o) => ({ label: o.nom, href: `/objectifs/${o.slug}/`, meta: 'Objectif' })),
+  ...villesConcernees.map((v) => ({ label: `${expertise.nom} à ${v.nom}`, href: `/coach-sportif-${v.slug}/`, meta: 'Disponible dans cette zone' })),
+  { label: 'Toutes les expertises', href: '/#expertises', meta: 'Vue d\'ensemble' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: expertise.nom,
+  provider: { '@type': 'Organization', name: 'GA Coachs' },
+  areaServed: 'Orléans',
+  description: expertise.resume,
+};
+---
+<BaseLayout
+  title={`${expertise.nom} à Orléans — GA Coachs`}
+  description={expertise.resume}
+  path={`/${expertise.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      { label: expertise.nom, href: `/${expertise.slug}/` },
+    ]} />
+  </div>
+  <section class="section expertise-hero">
+    <div class="container">
+      <span class="eyebrow">Nos expertises</span>
+      <h1>{expertise.nom}</h1>
+      <p class="expertise-hero__resume">{expertise.resume}</p>
+      {expertise.slug === 'mal-de-dos' && (
+        <p class="disclaimer">Cet accompagnement ne remplace pas un avis médical et ne constitue pas une promesse de guérison.</p>
+      )}
+      <a href="/trouver-un-coach/" class="btn btn--primary">Trouver mon coach</a>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Publics concernés</h2>
+      <div class="tags-row">
+        {expertise.publics.map((p: string) => <span class="tag">{p}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2>Bénéfices</h2>
+      <ul class="benefits">
+        {expertise.benefices.map((b: string) => <li>{b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Coachs spécialisés</h2>
+      {coachsSpecialises.length > 0 ? (
+        <div class="grid grid--4" style="margin-top:24px;">
+          {coachsSpecialises.map((c) => (
+            <CoachCard slug={c.slug} prenom={c.prenom} nom={c.nom} salleNom={salleParSlug[c.salleSlug]?.nom ?? ''} tags={c.tags} photo={c.photo} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">Les coachs spécialisés dans ce domaine seront ajoutés prochainement.</p>
+      )}
+    </div>
+  </section>
+
+  {expertise.slug === 'preparation-physique' && (
+    <section class="section clubs-pole">
+      <div class="container">
+        <span class="eyebrow">Un pôle GA Coachs dédié</span>
+        <h2>La préparation physique pour les clubs sportifs, tous sports confondus.</h2>
+        <p class="clubs-pole__lead">
+          Dans beaucoup de clubs, les athlètes s'entraînent à leur sport, mais personne ne suit
+          réellement leur préparation physique : pas de programme structuré, pas de suivi individuel,
+          pas d'adaptation aux exigences réelles de la discipline. GA Coachs développe un pôle dédié
+          à ce sujet, ouvert à tous les clubs sportifs d'Orléans et sa métropole, pas seulement aux
+          salles Basic-Fit du réseau.
+        </p>
+        <div class="clubs-pole__points">
+          <div class="clubs-pole__point">
+            <h3>Le constat</h3>
+            <p>De nombreux clubs n'ont ni le temps ni les moyens d'assurer un suivi physique structuré de leurs athlètes, en dehors des entraînements techniques habituels.</p>
+          </div>
+          <div class="clubs-pole__point">
+            <h3>Notre réponse</h3>
+            <p>Un programme de préparation physique construit avec le club, adapté aux exigences réelles du sport pratiqué, et suivi dans la durée par un coach du réseau.</p>
+          </div>
+        </div>
+
+        <div class="sports-grid">
+          <span class="sports-grid__label">Tous sports, tous niveaux</span>
+          <div class="sports-grid__items">
+            {['Football', 'Rugby', 'Basket', 'Handball', 'Athlétisme', 'Golf', 'Baseball', 'Judo', 'MMA', 'Lutte', 'Boxe', 'Hockey sur glace', 'Aviron', 'Tennis', 'Badminton', 'Volley', 'BMX', 'Kayak', 'Course à pied', 'Escrime', 'Équitation', 'Danse', 'Escalade', 'Foot américain', 'Grappling', 'Natation', 'Padel', 'Patinage', 'Pilates', 'Pole dance', 'Trail'].map((sport, i) => (
+              <span class="sport-badge" style={`--delay: ${(i % 12) * 0.04}s`}>{sport}</span>
+            ))}
+          </div>
+          <p class="sports-grid__note">Et bien d'autres disciplines — le programme s'adapte au sport, pas l'inverse.</p>
+        </div>
+
+        <div class="clubs-pole__trend">
+          <span class="eyebrow">Ce que nous observons</span>
+          <h3>Une demande individuelle qui grandit, pas seulement du côté des clubs</h3>
+          <p>
+            Au-delà des clubs, nous voyons de plus en plus de particuliers venir chercher une vraie préparation
+            physique pour eux-mêmes, notamment à l'approche de l'été, période où l'envie de progresser physiquement
+            s'accélère. Nous voyons aussi de plus en plus de parents investis dans le parcours sportif de leur
+            enfant, parfois dans une logique qu'on surnomme familièrement le « mode projet Mbappé » : préparer
+            sérieusement un jeune qui vise un niveau plus élevé dans son sport. Ce n'est pas une statistique
+            nationale, seulement un constat de terrain chez GA Coachs.
+          </p>
+        </div>
+
+        <div class="clubs-pole__proof">
+          <span class="clubs-pole__proof-label">Ils nous font déjà confiance</span>
+          <LogoMarquee items={clubsClients} emptyMessage="Les clubs partenaires seront affichés ici au fil des collaborations." />
+        </div>
+
+        <a href="/preparation-physique/clubs/" class="btn btn--primary">Découvrir le pôle clubs sportifs</a>
+      </div>
+    </section>
+  )}
+
+  <section class="section faq">
+    <div class="container faq__inner">
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>Comment se déroule un accompagnement en {expertise.nom.toLowerCase()} ?</summary>
+        <p>Le coach évalue votre situation et votre objectif, puis construit un programme adapté, suivi dans la durée.</p>
+      </details>
+      <details>
+        <summary>Dans quelle salle puis-je bénéficier de cet accompagnement ?</summary>
+        <p>Consultez la page de chaque salle du réseau pour connaître les expertises disponibles sur place.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal />
+</BaseLayout>
+
+<style>
+  .expertise-hero__resume { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  .disclaimer { margin-top: 12px; font-size: 13px; color: var(--text-muted); font-style: italic; }
+  .expertise-hero .btn { margin-top: 24px; }
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .benefits { margin-top: 20px; padding-left: 20px; color: var(--text-muted); display: flex; flex-direction: column; gap: 10px; }
+  .empty { margin-top: 20px; color: var(--text-muted); }
+  .faq__inner { display: flex; flex-direction: column; gap: 14px; }
+  .faq details { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px 18px; }
+  .faq summary { font-weight: 600; cursor: pointer; }
+  .faq p { margin-top: 10px; color: var(--text-muted); font-size: 14px; }
+
+  .clubs-pole {
+    background: linear-gradient(135deg, var(--ice), var(--white));
+  }
+  .clubs-pole__lead { margin-top: 16px; color: var(--text-muted); max-width: 64ch; }
+  .clubs-pole__points {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+    margin-top: 32px;
+  }
+  .clubs-pole__point {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 22px;
+  }
+  .clubs-pole__point h3 { font-size: 16px; }
+  .clubs-pole__point p { margin-top: 8px; color: var(--text-muted); font-size: 14px; }
+
+  .clubs-pole__proof { margin-top: 40px; }
+  .clubs-pole__proof-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .clubs-pole .btn--primary { margin-top: 32px; }
+
+  .sports-grid { margin-top: 32px; }
+  .sports-grid__label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blue-dim);
+    margin-bottom: 16px;
+  }
+  .sports-grid__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .sport-badge {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--navy);
+    overflow: hidden;
+    isolation: isolate;
+    animation: sport-badge-in 0.5s var(--ease) backwards;
+    animation-delay: var(--delay, 0s);
+    transition: transform .3s var(--ease), border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .sport-badge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(135deg, var(--blue), var(--sky));
+    opacity: 0;
+    transition: opacity .3s var(--ease);
+  }
+  .sport-badge:hover {
+    color: var(--white);
+    border-color: transparent;
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 16px 28px -14px rgba(47, 111, 237, 0.55);
+  }
+  .sport-badge:hover::before { opacity: 1; }
+
+  @keyframes sport-badge-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sport-badge { animation: none; }
+  }
+
+  .sports-grid__note {
+    margin-top: 18px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .clubs-pole__trend {
+    margin-top: 40px;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .clubs-pole__trend h3 { margin-top: 8px; font-size: 19px; }
+  .clubs-pole__trend p { margin-top: 14px; color: var(--text-muted); max-width: 64ch; }
+
+  @media (min-width: 900px) {
+    .clubs-pole__points { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>

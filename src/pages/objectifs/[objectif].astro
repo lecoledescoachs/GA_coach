@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import CoachCard from '../../components/CoachCard.astro';
+import CTAFinal from '../../components/CTAFinal.astro';
+import objectifsData from '../../data/objectifs.json';
+import coaches from '../../data/coaches.json';
+import salles from '../../data/salles.json';
+import villes from '../../data/villes.json';
+import expertisesData from '../../data/expertises.json';
+
+export function getStaticPaths() {
+  // Garde-fou anti contenu fin : on ne génère la page que s'il existe au moins
+  // un coach réellement rattaché à cet objectif (par tag ou spécialité).
+  return objectifsData
+    .filter((o) =>
+      coaches.some((c) => c.tags.includes(o.sousTheme) || c.specialites.includes(o.sousTheme))
+    )
+    .map((o) => ({ params: { objectif: o.slug }, props: { objectif: o } }));
+}
+
+const { objectif } = Astro.props;
+const salleParSlug = Object.fromEntries(salles.map((s) => [s.slug, s]));
+const coachsConcernes = coaches.filter(
+  (c) => c.tags.includes(objectif.sousTheme) || c.specialites.includes(objectif.sousTheme)
+);
+const sallesConcernees = new Set(coachsConcernes.map((c) => c.salleSlug));
+const villesConcernees = villes.filter((v) => v.salleSlugs.some((s: string) => sallesConcernees.has(s)));
+const expertiseParente = expertisesData.find((e) => e.slug === objectif.expertiseParente);
+
+const relatedLinks = [
+  ...(expertiseParente ? [{ label: expertiseParente.nom, href: `/${expertiseParente.slug}/`, meta: 'Univers d\'expertise' }] : []),
+  ...villesConcernees.map((v) => ({ label: `${objectif.nom} à ${v.nom}`, href: `/coach-sportif-${v.slug}/`, meta: 'Disponible dans cette zone' })),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  serviceType: objectif.nom,
+  provider: { '@type': 'Organization', name: 'GA Coachs' },
+  areaServed: villesConcernees.map((v) => v.nom),
+  description: objectif.resume,
+};
+---
+<BaseLayout
+  title={`${objectif.nom} à Orléans — GA Coachs`}
+  description={objectif.resume}
+  path={`/objectifs/${objectif.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="container">
+    <Breadcrumbs items={[
+      { label: 'Accueil', href: '/' },
+      ...(expertiseParente ? [{ label: expertiseParente.nom, href: `/${expertiseParente.slug}/` }] : []),
+      { label: objectif.nom, href: `/objectifs/${objectif.slug}/` },
+    ]} />
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Objectif</span>
+      <h1>{objectif.nom} à Orléans.</h1>
+      <p class="lead">{objectif.resume}</p>
+      <a href="/trouver-un-coach/" class="btn btn--primary">Trouver mon coach</a>
+    </div>
+  </section>
+
+  <section class="section section--tint">
+    <div class="container">
+      <h2>Coachs spécialisés</h2>
+      <div class="grid grid--4" style="margin-top:24px;">
+        {coachsConcernes.map((c) => (
+          <CoachCard slug={c.slug} prenom={c.prenom} nom={c.nom} salleNom={salleParSlug[c.salleSlug]?.nom ?? ''} tags={c.tags} photo={c.photo} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <RelatedLinks links={relatedLinks} />
+    </div>
+  </section>
+
+  <CTAFinal titre={`Prêt à démarrer votre objectif ${objectif.nom.toLowerCase()} ?`} />
+</BaseLayout>
+
+<style>
+  .lead { margin-top: 16px; color: var(--text-muted); max-width: 60ch; }
+  .section .btn--primary { margin-top: 24px; }
+</style>
